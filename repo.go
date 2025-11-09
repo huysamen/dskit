@@ -2,6 +2,7 @@ package dskit
 
 import (
 	"context"
+	"errors"
 
 	"cloud.google.com/go/datastore"
 	q "github.com/huysamen/dskit/query"
@@ -127,14 +128,22 @@ func (r *repo[E]) CreateMultiWithKeysTxn(txn q.Transaction, keys []*datastore.Ke
 
 func (r *repo[E]) Read(ctx context.Context, key *datastore.Key) (*E, error) {
 	entity := new(E)
+
 	err := q.Read(ctx, r.client, key, entity)
+	if err != nil && errors.Is(err, datastore.ErrNoSuchEntity) {
+		return nil, nil
+	}
 
 	return entity, err
 }
 
 func (r *repo[E]) ReadTxn(txn q.Transaction, key *datastore.Key) (*E, error) {
 	entity := new(E)
+
 	err := q.ReadTxn(txn, key, entity)
+	if err != nil && errors.Is(err, datastore.ErrNoSuchEntity) {
+		return nil, nil
+	}
 
 	return entity, err
 }

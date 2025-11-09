@@ -2,7 +2,6 @@ package query
 
 import (
 	"context"
-	"errors"
 
 	"cloud.google.com/go/datastore"
 )
@@ -20,12 +19,7 @@ func Read[E any](ctx context.Context, client Client, key *datastore.Key, entity 
 		return err
 	}
 
-	err := client.Client().Get(ctx, key, entity)
-	if err != nil && errors.Is(err, datastore.ErrNoSuchEntity) {
-		return nil
-	}
-
-	return err
+	return client.Client().Get(ctx, key, entity)
 }
 
 func ReadTxn[E any](txn Transaction, key *datastore.Key, entity *E) error {
@@ -41,12 +35,7 @@ func ReadTxn[E any](txn Transaction, key *datastore.Key, entity *E) error {
 		return err
 	}
 
-	err := txn.Txn().Get(key, entity)
-	if err != nil && errors.Is(err, datastore.ErrNoSuchEntity) {
-		return nil
-	}
-
-	return err
+	return txn.Txn().Get(key, entity)
 }
 
 func ReadMulti[E any](ctx context.Context, client Client, keys []*datastore.Key, entities []*E) error {
