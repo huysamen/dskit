@@ -8,16 +8,28 @@ import (
 	q "github.com/huysamen/dskit/query"
 )
 
-type Repo[E any] interface {
-	Client() Client
-	Upsert(ctx context.Context, key *datastore.Key, entity *E) (*datastore.Key, error)
-	UpsertTxn(txn q.Transaction, key *datastore.Key, entity *E) (*datastore.PendingKey, error)
-	UpsertMulti(ctx context.Context, keys []*datastore.Key, entities []*E) ([]*datastore.Key, error)
-	UpsertMultiTxn(txn q.Transaction, keys []*datastore.Key, entities []*E) ([]*datastore.PendingKey, error)
+// Reader provides read operations for entities.
+type Reader[E any] interface {
 	Read(ctx context.Context, key *datastore.Key) (*E, error)
 	ReadTxn(txn q.Transaction, key *datastore.Key) (*E, error)
 	ReadMulti(ctx context.Context, keys []*datastore.Key) ([]*E, error)
 	ReadMultiTxn(txn q.Transaction, keys []*datastore.Key) ([]*E, error)
+}
+
+// Writer provides write operations for entities.
+type Writer[E any] interface {
+	Upsert(ctx context.Context, key *datastore.Key, entity *E) (*datastore.Key, error)
+	UpsertTxn(txn q.Transaction, key *datastore.Key, entity *E) (*datastore.PendingKey, error)
+	UpsertMulti(ctx context.Context, keys []*datastore.Key, entities []*E) ([]*datastore.Key, error)
+	UpsertMultiTxn(txn q.Transaction, keys []*datastore.Key, entities []*E) ([]*datastore.PendingKey, error)
+	Delete(ctx context.Context, key *datastore.Key) error
+	DeleteTxn(txn q.Transaction, key *datastore.Key) error
+	DeleteMulti(ctx context.Context, keys []*datastore.Key) error
+	DeleteMultiTxn(txn q.Transaction, keys []*datastore.Key) error
+}
+
+// Lister provides list and query operations for entities.
+type Lister[E any] interface {
 	List(ctx context.Context, ancestor *datastore.Key, limit int, cursor string) ([]*E, *datastore.Cursor, error)
 	ListTxn(ctx context.Context, txn q.Transaction, ancestor *datastore.Key, limit int, cursor string) ([]*E, *datastore.Cursor, error)
 	ListPage(ctx context.Context, ancestor *datastore.Key, limit int, offset int) ([]*E, *datastore.Cursor, error)
@@ -28,16 +40,25 @@ type Repo[E any] interface {
 	ListAllTxn(ctx context.Context, txn q.Transaction, ancestor *datastore.Key) ([]*E, error)
 	ListAllKeys(ctx context.Context, ancestor *datastore.Key) ([]*datastore.Key, error)
 	ListAllKeysTxn(ctx context.Context, txn q.Transaction, ancestor *datastore.Key) ([]*datastore.Key, error)
+}
+
+// Projector provides projection query operations.
+type Projector[E any] interface {
 	ListProjection(ctx context.Context, ancestor *datastore.Key, limit int, cursor string, generate q.Generator[any], fields ...string) ([]*any, error)
 	ListProjectionTxn(ctx context.Context, txn q.Transaction, ancestor *datastore.Key, generate q.Generator[any], fields ...string) ([]*any, error)
 	ListPageProjection(ctx context.Context, ancestor *datastore.Key, limit int, offset int, generate q.Generator[any], fields ...string) ([]*any, *datastore.Cursor, error)
 	ListPageProjectionTxn(ctx context.Context, txn q.Transaction, ancestor *datastore.Key, limit int, offset int, generate q.Generator[any], fields ...string) ([]*any, *datastore.Cursor, error)
 	ListAllProjection(ctx context.Context, ancestor *datastore.Key, generate q.Generator[any], fields ...string) ([]*any, error)
 	ListAllProjectionTxn(ctx context.Context, txn q.Transaction, ancestor *datastore.Key, generate q.Generator[any], fields ...string) ([]*any, error)
-	Delete(ctx context.Context, key *datastore.Key) error
-	DeleteTxn(txn q.Transaction, key *datastore.Key) error
-	DeleteMulti(ctx context.Context, keys []*datastore.Key) error
-	DeleteMultiTxn(txn q.Transaction, keys []*datastore.Key) error
+}
+
+// Repo provides full CRUD operations for entities, composing Reader, Writer, Lister, and Projector.
+type Repo[E any] interface {
+	Client() Client
+	Reader[E]
+	Writer[E]
+	Lister[E]
+	Projector[E]
 }
 
 type CRUD[E any] = Repo[E]
