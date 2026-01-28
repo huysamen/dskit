@@ -79,7 +79,7 @@ func (r *repo[E]) Client() Client {
 	return r.client
 }
 
-func (r *repo[E]) buildQuery(ancestor *datastore.Key, limit, offset int, cursor string) (*datastore.Query, error) {
+func (r *repo[E]) newQuery(ancestor *datastore.Key, limit, offset int) *datastore.Query {
 	query := datastore.NewQuery(r.kind)
 
 	if ancestor != nil {
@@ -93,6 +93,12 @@ func (r *repo[E]) buildQuery(ancestor *datastore.Key, limit, offset int, cursor 
 	if offset > 0 {
 		query = query.Offset(offset)
 	}
+
+	return query
+}
+
+func (r *repo[E]) newQueryWithCursor(ancestor *datastore.Key, limit int, cursor string) (*datastore.Query, error) {
+	query := r.newQuery(ancestor, limit, 0)
 
 	if cursor != "" {
 		c, err := datastore.DecodeCursor(cursor)
@@ -213,7 +219,7 @@ func (r *repo[E]) ReadMultiTxn(txn q.Transaction, keys []*datastore.Key) ([]*E, 
 }
 
 func (r *repo[E]) List(ctx context.Context, ancestor *datastore.Key, limit int, cursor string) ([]*E, *datastore.Cursor, error) {
-	query, err := r.buildQuery(ancestor, limit, 0, cursor)
+	query, err := r.newQueryWithCursor(ancestor, limit, cursor)
 	if err != nil {
 		return nil, nil, err
 	}
@@ -222,7 +228,7 @@ func (r *repo[E]) List(ctx context.Context, ancestor *datastore.Key, limit int, 
 }
 
 func (r *repo[E]) ListTxn(ctx context.Context, txn q.Transaction, ancestor *datastore.Key, limit int, cursor string) ([]*E, *datastore.Cursor, error) {
-	query, err := r.buildQuery(ancestor, limit, 0, cursor)
+	query, err := r.newQueryWithCursor(ancestor, limit, cursor)
 	if err != nil {
 		return nil, nil, err
 	}
@@ -231,17 +237,17 @@ func (r *repo[E]) ListTxn(ctx context.Context, txn q.Transaction, ancestor *data
 }
 
 func (r *repo[E]) ListPage(ctx context.Context, ancestor *datastore.Key, limit int, offset int) ([]*E, *datastore.Cursor, error) {
-	query, _ := r.buildQuery(ancestor, limit, offset, "")
+	query := r.newQuery(ancestor, limit, offset)
 	return q.Query[E](ctx, r.client, query)
 }
 
 func (r *repo[E]) ListPageTxn(ctx context.Context, txn q.Transaction, ancestor *datastore.Key, limit int, offset int) ([]*E, *datastore.Cursor, error) {
-	query, _ := r.buildQuery(ancestor, limit, offset, "")
+	query := r.newQuery(ancestor, limit, offset)
 	return q.QueryTxn[E](ctx, txn, r.client, query)
 }
 
 func (r *repo[E]) ListKeys(ctx context.Context, ancestor *datastore.Key, limit int, cursor string) ([]*datastore.Key, *datastore.Cursor, error) {
-	query, err := r.buildQuery(ancestor, limit, 0, cursor)
+	query, err := r.newQueryWithCursor(ancestor, limit, cursor)
 	if err != nil {
 		return nil, nil, err
 	}
@@ -250,7 +256,7 @@ func (r *repo[E]) ListKeys(ctx context.Context, ancestor *datastore.Key, limit i
 }
 
 func (r *repo[E]) ListKeysTxn(ctx context.Context, txn q.Transaction, ancestor *datastore.Key, limit int, cursor string) ([]*datastore.Key, *datastore.Cursor, error) {
-	query, err := r.buildQuery(ancestor, limit, 0, cursor)
+	query, err := r.newQueryWithCursor(ancestor, limit, cursor)
 	if err != nil {
 		return nil, nil, err
 	}
@@ -259,31 +265,31 @@ func (r *repo[E]) ListKeysTxn(ctx context.Context, txn q.Transaction, ancestor *
 }
 
 func (r *repo[E]) ListAll(ctx context.Context, ancestor *datastore.Key) ([]*E, error) {
-	query, _ := r.buildQuery(ancestor, 0, 0, "")
+	query := r.newQuery(ancestor, 0, 0)
 	e, _, err := q.Query[E](ctx, r.client, query)
 	return e, err
 }
 
 func (r *repo[E]) ListAllTxn(ctx context.Context, txn q.Transaction, ancestor *datastore.Key) ([]*E, error) {
-	query, _ := r.buildQuery(ancestor, 0, 0, "")
+	query := r.newQuery(ancestor, 0, 0)
 	e, _, err := q.QueryTxn[E](ctx, txn, r.client, query)
 	return e, err
 }
 
 func (r *repo[E]) ListAllKeys(ctx context.Context, ancestor *datastore.Key) ([]*datastore.Key, error) {
-	query, _ := r.buildQuery(ancestor, 0, 0, "")
+	query := r.newQuery(ancestor, 0, 0)
 	keys, _, err := q.QueryKeys(ctx, r.client, query)
 	return keys, err
 }
 
 func (r *repo[E]) ListAllKeysTxn(ctx context.Context, txn q.Transaction, ancestor *datastore.Key) ([]*datastore.Key, error) {
-	query, _ := r.buildQuery(ancestor, 0, 0, "")
+	query := r.newQuery(ancestor, 0, 0)
 	keys, _, err := q.QueryKeysTxn(ctx, txn, r.client, query)
 	return keys, err
 }
 
 func (r *repo[E]) ListProjection(ctx context.Context, ancestor *datastore.Key, limit int, cursor string, generate q.Generator[any], fields ...string) ([]*any, error) {
-	query, err := r.buildQuery(ancestor, limit, 0, cursor)
+	query, err := r.newQueryWithCursor(ancestor, limit, cursor)
 	if err != nil {
 		return nil, err
 	}
@@ -293,18 +299,18 @@ func (r *repo[E]) ListProjection(ctx context.Context, ancestor *datastore.Key, l
 }
 
 func (r *repo[E]) ListProjectionTxn(ctx context.Context, txn q.Transaction, ancestor *datastore.Key, generate q.Generator[any], fields ...string) ([]*any, error) {
-	query, _ := r.buildQuery(ancestor, 0, 0, "")
+	query := r.newQuery(ancestor, 0, 0)
 	e, _, err := q.ProjectTxn(ctx, txn, r.client, query, generate, fields...)
 	return e, err
 }
 
 func (r *repo[E]) ListPageProjection(ctx context.Context, ancestor *datastore.Key, limit int, offset int, generate q.Generator[any], fields ...string) ([]*any, *datastore.Cursor, error) {
-	query, _ := r.buildQuery(ancestor, limit, offset, "")
+	query := r.newQuery(ancestor, limit, offset)
 	return q.Project(ctx, r.client, query, generate, fields...)
 }
 
 func (r *repo[E]) ListPageProjectionTxn(ctx context.Context, txn q.Transaction, ancestor *datastore.Key, limit int, offset int, generate q.Generator[any], fields ...string) ([]*any, *datastore.Cursor, error) {
-	query, _ := r.buildQuery(ancestor, limit, offset, "")
+	query := r.newQuery(ancestor, limit, offset)
 
 	e, c, err := q.ProjectTxn(ctx, txn, r.client, query, generate, fields...)
 
@@ -312,13 +318,13 @@ func (r *repo[E]) ListPageProjectionTxn(ctx context.Context, txn q.Transaction, 
 }
 
 func (r *repo[E]) ListAllProjection(ctx context.Context, ancestor *datastore.Key, generate q.Generator[any], fields ...string) ([]*any, error) {
-	query, _ := r.buildQuery(ancestor, 0, 0, "")
+	query := r.newQuery(ancestor, 0, 0)
 	e, _, err := q.Project(ctx, r.client, query, generate, fields...)
 	return e, err
 }
 
 func (r *repo[E]) ListAllProjectionTxn(ctx context.Context, txn q.Transaction, ancestor *datastore.Key, generate q.Generator[any], fields ...string) ([]*any, error) {
-	query, _ := r.buildQuery(ancestor, 0, 0, "")
+	query := r.newQuery(ancestor, 0, 0)
 	e, _, err := q.ProjectTxn(ctx, txn, r.client, query, generate, fields...)
 	return e, err
 }
