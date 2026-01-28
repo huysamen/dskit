@@ -32,7 +32,7 @@ func Exists(ctx context.Context, client Client, key *datastore.Key) (bool, error
 	return true, nil
 }
 
-func ExistsTxn(txn Transaction, key *datastore.Key) (bool, error) {
+func ExistsTxn(_ context.Context, txn Transaction, key *datastore.Key) (bool, error) {
 	if err := requiresTransaction(txn); err != nil {
 		return false, err
 	}
