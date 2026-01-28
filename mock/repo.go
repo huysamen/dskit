@@ -43,6 +43,66 @@ func (m *MockRepo[E]) EXPECT() *MockRepoMockRecorder[E] {
 	return m.recorder
 }
 
+// Aggregate mocks base method.
+func (m *MockRepo[E]) Aggregate(ctx context.Context, ancestor *datastore.Key, sumFields, avgFields []string) (*query.AggregationResult, error) {
+	m.ctrl.T.Helper()
+	ret := m.ctrl.Call(m, "Aggregate", ctx, ancestor, sumFields, avgFields)
+	ret0, _ := ret[0].(*query.AggregationResult)
+	ret1, _ := ret[1].(error)
+	return ret0, ret1
+}
+
+// Aggregate indicates an expected call of Aggregate.
+func (mr *MockRepoMockRecorder[E]) Aggregate(ctx, ancestor, sumFields, avgFields any) *gomock.Call {
+	mr.mock.ctrl.T.Helper()
+	return mr.mock.ctrl.RecordCallWithMethodType(mr.mock, "Aggregate", reflect.TypeOf((*MockRepo[E])(nil).Aggregate), ctx, ancestor, sumFields, avgFields)
+}
+
+// AggregateTxn mocks base method.
+func (m *MockRepo[E]) AggregateTxn(ctx context.Context, txn query.Transaction, ancestor *datastore.Key, sumFields, avgFields []string) (*query.AggregationResult, error) {
+	m.ctrl.T.Helper()
+	ret := m.ctrl.Call(m, "AggregateTxn", ctx, txn, ancestor, sumFields, avgFields)
+	ret0, _ := ret[0].(*query.AggregationResult)
+	ret1, _ := ret[1].(error)
+	return ret0, ret1
+}
+
+// AggregateTxn indicates an expected call of AggregateTxn.
+func (mr *MockRepoMockRecorder[E]) AggregateTxn(ctx, txn, ancestor, sumFields, avgFields any) *gomock.Call {
+	mr.mock.ctrl.T.Helper()
+	return mr.mock.ctrl.RecordCallWithMethodType(mr.mock, "AggregateTxn", reflect.TypeOf((*MockRepo[E])(nil).AggregateTxn), ctx, txn, ancestor, sumFields, avgFields)
+}
+
+// Avg mocks base method.
+func (m *MockRepo[E]) Avg(ctx context.Context, ancestor *datastore.Key, field string) (float64, error) {
+	m.ctrl.T.Helper()
+	ret := m.ctrl.Call(m, "Avg", ctx, ancestor, field)
+	ret0, _ := ret[0].(float64)
+	ret1, _ := ret[1].(error)
+	return ret0, ret1
+}
+
+// Avg indicates an expected call of Avg.
+func (mr *MockRepoMockRecorder[E]) Avg(ctx, ancestor, field any) *gomock.Call {
+	mr.mock.ctrl.T.Helper()
+	return mr.mock.ctrl.RecordCallWithMethodType(mr.mock, "Avg", reflect.TypeOf((*MockRepo[E])(nil).Avg), ctx, ancestor, field)
+}
+
+// AvgTxn mocks base method.
+func (m *MockRepo[E]) AvgTxn(ctx context.Context, txn query.Transaction, ancestor *datastore.Key, field string) (float64, error) {
+	m.ctrl.T.Helper()
+	ret := m.ctrl.Call(m, "AvgTxn", ctx, txn, ancestor, field)
+	ret0, _ := ret[0].(float64)
+	ret1, _ := ret[1].(error)
+	return ret0, ret1
+}
+
+// AvgTxn indicates an expected call of AvgTxn.
+func (mr *MockRepoMockRecorder[E]) AvgTxn(ctx, txn, ancestor, field any) *gomock.Call {
+	mr.mock.ctrl.T.Helper()
+	return mr.mock.ctrl.RecordCallWithMethodType(mr.mock, "AvgTxn", reflect.TypeOf((*MockRepo[E])(nil).AvgTxn), ctx, txn, ancestor, field)
+}
+
 // Client mocks base method.
 func (m *MockRepo[E]) Client() dskit.Client {
 	m.ctrl.T.Helper()
@@ -569,6 +629,36 @@ func (m *MockRepo[E]) ReadTxn(txn query.Transaction, key *datastore.Key) (*E, er
 func (mr *MockRepoMockRecorder[E]) ReadTxn(txn, key any) *gomock.Call {
 	mr.mock.ctrl.T.Helper()
 	return mr.mock.ctrl.RecordCallWithMethodType(mr.mock, "ReadTxn", reflect.TypeOf((*MockRepo[E])(nil).ReadTxn), txn, key)
+}
+
+// Sum mocks base method.
+func (m *MockRepo[E]) Sum(ctx context.Context, ancestor *datastore.Key, field string) (float64, error) {
+	m.ctrl.T.Helper()
+	ret := m.ctrl.Call(m, "Sum", ctx, ancestor, field)
+	ret0, _ := ret[0].(float64)
+	ret1, _ := ret[1].(error)
+	return ret0, ret1
+}
+
+// Sum indicates an expected call of Sum.
+func (mr *MockRepoMockRecorder[E]) Sum(ctx, ancestor, field any) *gomock.Call {
+	mr.mock.ctrl.T.Helper()
+	return mr.mock.ctrl.RecordCallWithMethodType(mr.mock, "Sum", reflect.TypeOf((*MockRepo[E])(nil).Sum), ctx, ancestor, field)
+}
+
+// SumTxn mocks base method.
+func (m *MockRepo[E]) SumTxn(ctx context.Context, txn query.Transaction, ancestor *datastore.Key, field string) (float64, error) {
+	m.ctrl.T.Helper()
+	ret := m.ctrl.Call(m, "SumTxn", ctx, txn, ancestor, field)
+	ret0, _ := ret[0].(float64)
+	ret1, _ := ret[1].(error)
+	return ret0, ret1
+}
+
+// SumTxn indicates an expected call of SumTxn.
+func (mr *MockRepoMockRecorder[E]) SumTxn(ctx, txn, ancestor, field any) *gomock.Call {
+	mr.mock.ctrl.T.Helper()
+	return mr.mock.ctrl.RecordCallWithMethodType(mr.mock, "SumTxn", reflect.TypeOf((*MockRepo[E])(nil).SumTxn), ctx, txn, ancestor, field)
 }
 
 // Upsert mocks base method.

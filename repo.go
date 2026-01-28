@@ -64,7 +64,17 @@ type Checker[E any] interface {
 	CountForQueryTxn(ctx context.Context, txn q.Transaction, query *datastore.Query) (int64, error)
 }
 
-// Repo provides full CRUD operations for entities, composing Reader, Writer, Lister, Projector, and Checker.
+// Aggregator provides aggregation operations (sum, avg).
+type Aggregator[E any] interface {
+	Sum(ctx context.Context, ancestor *datastore.Key, field string) (float64, error)
+	SumTxn(ctx context.Context, txn q.Transaction, ancestor *datastore.Key, field string) (float64, error)
+	Avg(ctx context.Context, ancestor *datastore.Key, field string) (float64, error)
+	AvgTxn(ctx context.Context, txn q.Transaction, ancestor *datastore.Key, field string) (float64, error)
+	Aggregate(ctx context.Context, ancestor *datastore.Key, sumFields, avgFields []string) (*q.AggregationResult, error)
+	AggregateTxn(ctx context.Context, txn q.Transaction, ancestor *datastore.Key, sumFields, avgFields []string) (*q.AggregationResult, error)
+}
+
+// Repo provides full CRUD operations for entities, composing Reader, Writer, Lister, Projector, Checker, and Aggregator.
 type Repo[E any] interface {
 	Client() Client
 	Reader[E]
@@ -72,6 +82,7 @@ type Repo[E any] interface {
 	Lister[E]
 	Projector[E]
 	Checker[E]
+	Aggregator[E]
 }
 
 type CRUD[E any] = Repo[E]
@@ -390,4 +401,34 @@ func (r *repo[E]) CountForQuery(ctx context.Context, query *datastore.Query) (in
 
 func (r *repo[E]) CountForQueryTxn(ctx context.Context, txn q.Transaction, query *datastore.Query) (int64, error) {
 	return q.CountForQueryTxn(ctx, txn, r.client, query)
+}
+
+func (r *repo[E]) Sum(ctx context.Context, ancestor *datastore.Key, field string) (float64, error) {
+	query := r.newQuery(ancestor, 0, 0)
+	return q.SumForField(ctx, r.client, query, field)
+}
+
+func (r *repo[E]) SumTxn(ctx context.Context, txn q.Transaction, ancestor *datastore.Key, field string) (float64, error) {
+	query := r.newQuery(ancestor, 0, 0)
+	return q.SumForFieldTxn(ctx, txn, r.client, query, field)
+}
+
+func (r *repo[E]) Avg(ctx context.Context, ancestor *datastore.Key, field string) (float64, error) {
+	query := r.newQuery(ancestor, 0, 0)
+	return q.AverageForField(ctx, r.client, query, field)
+}
+
+func (r *repo[E]) AvgTxn(ctx context.Context, txn q.Transaction, ancestor *datastore.Key, field string) (float64, error) {
+	query := r.newQuery(ancestor, 0, 0)
+	return q.AverageForFieldTxn(ctx, txn, r.client, query, field)
+}
+
+func (r *repo[E]) Aggregate(ctx context.Context, ancestor *datastore.Key, sumFields, avgFields []string) (*q.AggregationResult, error) {
+	query := r.newQuery(ancestor, 0, 0)
+	return q.Aggregate(ctx, r.client, query, sumFields, avgFields)
+}
+
+func (r *repo[E]) AggregateTxn(ctx context.Context, txn q.Transaction, ancestor *datastore.Key, sumFields, avgFields []string) (*q.AggregationResult, error) {
+	query := r.newQuery(ancestor, 0, 0)
+	return q.AggregateTxn(ctx, txn, r.client, query, sumFields, avgFields)
 }
