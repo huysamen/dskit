@@ -2,9 +2,9 @@ package query
 
 import (
 	"context"
+	"fmt"
 
 	"cloud.google.com/go/datastore"
-	"cloud.google.com/go/datastore/apiv1/datastorepb"
 )
 
 func AverageForField(ctx context.Context, client Client, query *datastore.Query, field string) (float64, error) {
@@ -51,10 +51,17 @@ func AverageForFields(ctx context.Context, client Client, query *datastore.Query
 	}
 
 	for _, f := range fields {
-		av := r[f]
-		v := av.(*datastorepb.Value)
+		v, err := extractAggregationValue(r, f)
+		if err != nil {
+			return nil, fmt.Errorf("avg field %q: %w", f, err)
+		}
 
-		avgs[f] = v.GetDoubleValue()
+		value, err := numericValue(v)
+		if err != nil {
+			return nil, fmt.Errorf("avg field %q: %w", f, err)
+		}
+
+		avgs[f] = value
 	}
 
 	return avgs, nil
@@ -90,10 +97,17 @@ func AverageForFieldsTxn(ctx context.Context, txn Transaction, client Client, qu
 	}
 
 	for _, f := range fields {
-		av := r[f]
-		v := av.(*datastorepb.Value)
+		v, err := extractAggregationValue(r, f)
+		if err != nil {
+			return nil, fmt.Errorf("avg field %q: %w", f, err)
+		}
 
-		avgs[f] = v.GetDoubleValue()
+		value, err := numericValue(v)
+		if err != nil {
+			return nil, fmt.Errorf("avg field %q: %w", f, err)
+		}
+
+		avgs[f] = value
 	}
 
 	return avgs, nil

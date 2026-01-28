@@ -5,7 +5,6 @@ import (
 	"fmt"
 
 	"cloud.google.com/go/datastore"
-	"cloud.google.com/go/datastore/apiv1/datastorepb"
 )
 
 func QueryAggregations(
@@ -45,8 +44,10 @@ func QueryAggregations(
 	}
 
 	for _, s := range sumFields {
-		sv := r[s]
-		v := sv.(*datastorepb.Value)
+		v, err := extractAggregationValue(r, s)
+		if err != nil {
+			return nil, nil, fmt.Errorf("sum field %q: %w", s, err)
+		}
 
 		value, err := numericValue(v)
 		if err != nil {
@@ -57,8 +58,10 @@ func QueryAggregations(
 	}
 
 	for _, a := range avgFields {
-		av := r[a]
-		v := av.(*datastorepb.Value)
+		v, err := extractAggregationValue(r, a)
+		if err != nil {
+			return nil, nil, fmt.Errorf("avg field %q: %w", a, err)
+		}
 
 		value, err := numericValue(v)
 		if err != nil {
@@ -113,8 +116,10 @@ func QueryAggregationsTxn(
 	}
 
 	for _, s := range sumFields {
-		sv := r[s]
-		v := sv.(*datastorepb.Value)
+		v, err := extractAggregationValue(r, s)
+		if err != nil {
+			return nil, nil, fmt.Errorf("sum field %q: %w", s, err)
+		}
 
 		value, err := numericValue(v)
 		if err != nil {
@@ -125,8 +130,10 @@ func QueryAggregationsTxn(
 	}
 
 	for _, a := range avgFields {
-		av := r[a]
-		v := av.(*datastorepb.Value)
+		v, err := extractAggregationValue(r, a)
+		if err != nil {
+			return nil, nil, fmt.Errorf("avg field %q: %w", a, err)
+		}
 
 		value, err := numericValue(v)
 		if err != nil {
@@ -175,13 +182,21 @@ func QueryAggregationsWithCount(
 		return 0, nil, nil, err
 	}
 
-	c := r["count"]
-	v := c.(*datastorepb.Value)
-	count := v.GetIntegerValue()
+	cv, err := extractAggregationValue(r, "count")
+	if err != nil {
+		return 0, nil, nil, err
+	}
+
+	count, err := integerValue(cv)
+	if err != nil {
+		return 0, nil, nil, err
+	}
 
 	for _, s := range sumFields {
-		sv := r[s]
-		v := sv.(*datastorepb.Value)
+		v, err := extractAggregationValue(r, s)
+		if err != nil {
+			return 0, nil, nil, fmt.Errorf("sum field %q: %w", s, err)
+		}
 
 		value, err := numericValue(v)
 		if err != nil {
@@ -192,8 +207,10 @@ func QueryAggregationsWithCount(
 	}
 
 	for _, a := range avgFields {
-		av := r[a]
-		v := av.(*datastorepb.Value)
+		v, err := extractAggregationValue(r, a)
+		if err != nil {
+			return 0, nil, nil, fmt.Errorf("avg field %q: %w", a, err)
+		}
 
 		value, err := numericValue(v)
 		if err != nil {
@@ -243,13 +260,21 @@ func QueryAggregationsWithCountTxn(
 		return 0, nil, nil, err
 	}
 
-	c := r["count"]
-	v := c.(*datastorepb.Value)
-	count := v.GetIntegerValue()
+	cv, err := extractAggregationValue(r, "count")
+	if err != nil {
+		return 0, nil, nil, err
+	}
+
+	count, err := integerValue(cv)
+	if err != nil {
+		return 0, nil, nil, err
+	}
 
 	for _, s := range sumFields {
-		sv := r[s]
-		v := sv.(*datastorepb.Value)
+		v, err := extractAggregationValue(r, s)
+		if err != nil {
+			return 0, nil, nil, fmt.Errorf("sum field %q: %w", s, err)
+		}
 
 		value, err := numericValue(v)
 		if err != nil {
@@ -260,8 +285,10 @@ func QueryAggregationsWithCountTxn(
 	}
 
 	for _, a := range avgFields {
-		av := r[a]
-		v := av.(*datastorepb.Value)
+		v, err := extractAggregationValue(r, a)
+		if err != nil {
+			return 0, nil, nil, fmt.Errorf("avg field %q: %w", a, err)
+		}
 
 		value, err := numericValue(v)
 		if err != nil {

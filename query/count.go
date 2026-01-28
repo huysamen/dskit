@@ -4,7 +4,6 @@ import (
 	"context"
 
 	"cloud.google.com/go/datastore"
-	"cloud.google.com/go/datastore/apiv1/datastorepb"
 )
 
 func CountForQuery(ctx context.Context, client Client, query *datastore.Query) (int64, error) {
@@ -21,10 +20,12 @@ func CountForQuery(ctx context.Context, client Client, query *datastore.Query) (
 		return 0, err
 	}
 
-	c := r["count"]
-	v := c.(*datastorepb.Value)
+	v, err := extractAggregationValue(r, "count")
+	if err != nil {
+		return 0, err
+	}
 
-	return v.GetIntegerValue(), nil
+	return integerValue(v)
 }
 
 func CountForQueryTxn(ctx context.Context, txn Transaction, client Client, query *datastore.Query) (int64, error) {
@@ -45,8 +46,10 @@ func CountForQueryTxn(ctx context.Context, txn Transaction, client Client, query
 		return 0, err
 	}
 
-	c := r["count"]
-	v := c.(*datastorepb.Value)
+	v, err := extractAggregationValue(r, "count")
+	if err != nil {
+		return 0, err
+	}
 
-	return v.GetIntegerValue(), nil
+	return integerValue(v)
 }

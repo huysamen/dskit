@@ -2,9 +2,9 @@ package query
 
 import (
 	"context"
+	"fmt"
 
 	"cloud.google.com/go/datastore"
-	"cloud.google.com/go/datastore/apiv1/datastorepb"
 )
 
 func SumForField(ctx context.Context, client Client, query *datastore.Query, field string) (float64, error) {
@@ -51,12 +51,14 @@ func SumForFields(ctx context.Context, client Client, query *datastore.Query, fi
 	}
 
 	for _, f := range fields {
-		sv := r[f]
-		v := sv.(*datastorepb.Value)
+		v, err := extractAggregationValue(r, f)
+		if err != nil {
+			return nil, fmt.Errorf("sum field %q: %w", f, err)
+		}
 
 		value, err := numericValue(v)
 		if err != nil {
-			return nil, err
+			return nil, fmt.Errorf("sum field %q: %w", f, err)
 		}
 
 		sums[f] = value
@@ -95,12 +97,14 @@ func SumForFieldsTxn(ctx context.Context, txn Transaction, client Client, query 
 	}
 
 	for _, f := range fields {
-		sv := r[f]
-		v := sv.(*datastorepb.Value)
+		v, err := extractAggregationValue(r, f)
+		if err != nil {
+			return nil, fmt.Errorf("sum field %q: %w", f, err)
+		}
 
 		value, err := numericValue(v)
 		if err != nil {
-			return nil, err
+			return nil, fmt.Errorf("sum field %q: %w", f, err)
 		}
 
 		sums[f] = value
