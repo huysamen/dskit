@@ -57,126 +57,6 @@ func (mr *MockRepoMockRecorder[E]) Client() *gomock.Call {
 	return mr.mock.ctrl.RecordCallWithMethodType(mr.mock, "Client", reflect.TypeOf((*MockRepo[E])(nil).Client))
 }
 
-// Create mocks base method.
-func (m *MockRepo[E]) Create(ctx context.Context, ancestor *datastore.Key, entity *E) (*datastore.Key, error) {
-	m.ctrl.T.Helper()
-	ret := m.ctrl.Call(m, "Create", ctx, ancestor, entity)
-	ret0, _ := ret[0].(*datastore.Key)
-	ret1, _ := ret[1].(error)
-	return ret0, ret1
-}
-
-// Create indicates an expected call of Create.
-func (mr *MockRepoMockRecorder[E]) Create(ctx, ancestor, entity any) *gomock.Call {
-	mr.mock.ctrl.T.Helper()
-	return mr.mock.ctrl.RecordCallWithMethodType(mr.mock, "Create", reflect.TypeOf((*MockRepo[E])(nil).Create), ctx, ancestor, entity)
-}
-
-// CreateMulti mocks base method.
-func (m *MockRepo[E]) CreateMulti(ctx context.Context, ancestor *datastore.Key, entities []*E) ([]*datastore.Key, error) {
-	m.ctrl.T.Helper()
-	ret := m.ctrl.Call(m, "CreateMulti", ctx, ancestor, entities)
-	ret0, _ := ret[0].([]*datastore.Key)
-	ret1, _ := ret[1].(error)
-	return ret0, ret1
-}
-
-// CreateMulti indicates an expected call of CreateMulti.
-func (mr *MockRepoMockRecorder[E]) CreateMulti(ctx, ancestor, entities any) *gomock.Call {
-	mr.mock.ctrl.T.Helper()
-	return mr.mock.ctrl.RecordCallWithMethodType(mr.mock, "CreateMulti", reflect.TypeOf((*MockRepo[E])(nil).CreateMulti), ctx, ancestor, entities)
-}
-
-// CreateMultiTxn mocks base method.
-func (m *MockRepo[E]) CreateMultiTxn(txn query.Transaction, ancestor *datastore.Key, entities []*E) ([]*datastore.PendingKey, error) {
-	m.ctrl.T.Helper()
-	ret := m.ctrl.Call(m, "CreateMultiTxn", txn, ancestor, entities)
-	ret0, _ := ret[0].([]*datastore.PendingKey)
-	ret1, _ := ret[1].(error)
-	return ret0, ret1
-}
-
-// CreateMultiTxn indicates an expected call of CreateMultiTxn.
-func (mr *MockRepoMockRecorder[E]) CreateMultiTxn(txn, ancestor, entities any) *gomock.Call {
-	mr.mock.ctrl.T.Helper()
-	return mr.mock.ctrl.RecordCallWithMethodType(mr.mock, "CreateMultiTxn", reflect.TypeOf((*MockRepo[E])(nil).CreateMultiTxn), txn, ancestor, entities)
-}
-
-// CreateMultiWithKeys mocks base method.
-func (m *MockRepo[E]) CreateMultiWithKeys(ctx context.Context, keys []*datastore.Key, entities []*E) ([]*datastore.Key, error) {
-	m.ctrl.T.Helper()
-	ret := m.ctrl.Call(m, "CreateMultiWithKeys", ctx, keys, entities)
-	ret0, _ := ret[0].([]*datastore.Key)
-	ret1, _ := ret[1].(error)
-	return ret0, ret1
-}
-
-// CreateMultiWithKeys indicates an expected call of CreateMultiWithKeys.
-func (mr *MockRepoMockRecorder[E]) CreateMultiWithKeys(ctx, keys, entities any) *gomock.Call {
-	mr.mock.ctrl.T.Helper()
-	return mr.mock.ctrl.RecordCallWithMethodType(mr.mock, "CreateMultiWithKeys", reflect.TypeOf((*MockRepo[E])(nil).CreateMultiWithKeys), ctx, keys, entities)
-}
-
-// CreateMultiWithKeysTxn mocks base method.
-func (m *MockRepo[E]) CreateMultiWithKeysTxn(txn query.Transaction, keys []*datastore.Key, entities []*E) ([]*datastore.PendingKey, error) {
-	m.ctrl.T.Helper()
-	ret := m.ctrl.Call(m, "CreateMultiWithKeysTxn", txn, keys, entities)
-	ret0, _ := ret[0].([]*datastore.PendingKey)
-	ret1, _ := ret[1].(error)
-	return ret0, ret1
-}
-
-// CreateMultiWithKeysTxn indicates an expected call of CreateMultiWithKeysTxn.
-func (mr *MockRepoMockRecorder[E]) CreateMultiWithKeysTxn(txn, keys, entities any) *gomock.Call {
-	mr.mock.ctrl.T.Helper()
-	return mr.mock.ctrl.RecordCallWithMethodType(mr.mock, "CreateMultiWithKeysTxn", reflect.TypeOf((*MockRepo[E])(nil).CreateMultiWithKeysTxn), txn, keys, entities)
-}
-
-// CreateTxn mocks base method.
-func (m *MockRepo[E]) CreateTxn(txn query.Transaction, ancestor *datastore.Key, entity *E) (*datastore.PendingKey, error) {
-	m.ctrl.T.Helper()
-	ret := m.ctrl.Call(m, "CreateTxn", txn, ancestor, entity)
-	ret0, _ := ret[0].(*datastore.PendingKey)
-	ret1, _ := ret[1].(error)
-	return ret0, ret1
-}
-
-// CreateTxn indicates an expected call of CreateTxn.
-func (mr *MockRepoMockRecorder[E]) CreateTxn(txn, ancestor, entity any) *gomock.Call {
-	mr.mock.ctrl.T.Helper()
-	return mr.mock.ctrl.RecordCallWithMethodType(mr.mock, "CreateTxn", reflect.TypeOf((*MockRepo[E])(nil).CreateTxn), txn, ancestor, entity)
-}
-
-// CreateWithKey mocks base method.
-func (m *MockRepo[E]) CreateWithKey(ctx context.Context, key *datastore.Key, entity *E) (*datastore.Key, error) {
-	m.ctrl.T.Helper()
-	ret := m.ctrl.Call(m, "CreateWithKey", ctx, key, entity)
-	ret0, _ := ret[0].(*datastore.Key)
-	ret1, _ := ret[1].(error)
-	return ret0, ret1
-}
-
-// CreateWithKey indicates an expected call of CreateWithKey.
-func (mr *MockRepoMockRecorder[E]) CreateWithKey(ctx, key, entity any) *gomock.Call {
-	mr.mock.ctrl.T.Helper()
-	return mr.mock.ctrl.RecordCallWithMethodType(mr.mock, "CreateWithKey", reflect.TypeOf((*MockRepo[E])(nil).CreateWithKey), ctx, key, entity)
-}
-
-// CreateWithKeyTxn mocks base method.
-func (m *MockRepo[E]) CreateWithKeyTxn(txn query.Transaction, key *datastore.Key, entity *E) (*datastore.PendingKey, error) {
-	m.ctrl.T.Helper()
-	ret := m.ctrl.Call(m, "CreateWithKeyTxn", txn, key, entity)
-	ret0, _ := ret[0].(*datastore.PendingKey)
-	ret1, _ := ret[1].(error)
-	return ret0, ret1
-}
-
-// CreateWithKeyTxn indicates an expected call of CreateWithKeyTxn.
-func (mr *MockRepoMockRecorder[E]) CreateWithKeyTxn(txn, key, entity any) *gomock.Call {
-	mr.mock.ctrl.T.Helper()
-	return mr.mock.ctrl.RecordCallWithMethodType(mr.mock, "CreateWithKeyTxn", reflect.TypeOf((*MockRepo[E])(nil).CreateWithKeyTxn), txn, key, entity)
-}
-
 // Delete mocks base method.
 func (m *MockRepo[E]) Delete(ctx context.Context, key *datastore.Key) error {
 	m.ctrl.T.Helper()
@@ -571,58 +451,62 @@ func (mr *MockRepoMockRecorder[E]) ReadTxn(txn, key any) *gomock.Call {
 	return mr.mock.ctrl.RecordCallWithMethodType(mr.mock, "ReadTxn", reflect.TypeOf((*MockRepo[E])(nil).ReadTxn), txn, key)
 }
 
-// Update mocks base method.
-func (m *MockRepo[E]) Update(ctx context.Context, key *datastore.Key, entity *E) error {
+// Upsert mocks base method.
+func (m *MockRepo[E]) Upsert(ctx context.Context, key *datastore.Key, entity *E) (*datastore.Key, error) {
 	m.ctrl.T.Helper()
-	ret := m.ctrl.Call(m, "Update", ctx, key, entity)
-	ret0, _ := ret[0].(error)
-	return ret0
+	ret := m.ctrl.Call(m, "Upsert", ctx, key, entity)
+	ret0, _ := ret[0].(*datastore.Key)
+	ret1, _ := ret[1].(error)
+	return ret0, ret1
 }
 
-// Update indicates an expected call of Update.
-func (mr *MockRepoMockRecorder[E]) Update(ctx, key, entity any) *gomock.Call {
+// Upsert indicates an expected call of Upsert.
+func (mr *MockRepoMockRecorder[E]) Upsert(ctx, key, entity any) *gomock.Call {
 	mr.mock.ctrl.T.Helper()
-	return mr.mock.ctrl.RecordCallWithMethodType(mr.mock, "Update", reflect.TypeOf((*MockRepo[E])(nil).Update), ctx, key, entity)
+	return mr.mock.ctrl.RecordCallWithMethodType(mr.mock, "Upsert", reflect.TypeOf((*MockRepo[E])(nil).Upsert), ctx, key, entity)
 }
 
-// UpdateMulti mocks base method.
-func (m *MockRepo[E]) UpdateMulti(ctx context.Context, keys []*datastore.Key, entities []*E) error {
+// UpsertMulti mocks base method.
+func (m *MockRepo[E]) UpsertMulti(ctx context.Context, keys []*datastore.Key, entities []*E) ([]*datastore.Key, error) {
 	m.ctrl.T.Helper()
-	ret := m.ctrl.Call(m, "UpdateMulti", ctx, keys, entities)
-	ret0, _ := ret[0].(error)
-	return ret0
+	ret := m.ctrl.Call(m, "UpsertMulti", ctx, keys, entities)
+	ret0, _ := ret[0].([]*datastore.Key)
+	ret1, _ := ret[1].(error)
+	return ret0, ret1
 }
 
-// UpdateMulti indicates an expected call of UpdateMulti.
-func (mr *MockRepoMockRecorder[E]) UpdateMulti(ctx, keys, entities any) *gomock.Call {
+// UpsertMulti indicates an expected call of UpsertMulti.
+func (mr *MockRepoMockRecorder[E]) UpsertMulti(ctx, keys, entities any) *gomock.Call {
 	mr.mock.ctrl.T.Helper()
-	return mr.mock.ctrl.RecordCallWithMethodType(mr.mock, "UpdateMulti", reflect.TypeOf((*MockRepo[E])(nil).UpdateMulti), ctx, keys, entities)
+	return mr.mock.ctrl.RecordCallWithMethodType(mr.mock, "UpsertMulti", reflect.TypeOf((*MockRepo[E])(nil).UpsertMulti), ctx, keys, entities)
 }
 
-// UpdateMultiTxn mocks base method.
-func (m *MockRepo[E]) UpdateMultiTxn(txn query.Transaction, keys []*datastore.Key, entities []*E) error {
+// UpsertMultiTxn mocks base method.
+func (m *MockRepo[E]) UpsertMultiTxn(txn query.Transaction, keys []*datastore.Key, entities []*E) ([]*datastore.PendingKey, error) {
 	m.ctrl.T.Helper()
-	ret := m.ctrl.Call(m, "UpdateMultiTxn", txn, keys, entities)
-	ret0, _ := ret[0].(error)
-	return ret0
+	ret := m.ctrl.Call(m, "UpsertMultiTxn", txn, keys, entities)
+	ret0, _ := ret[0].([]*datastore.PendingKey)
+	ret1, _ := ret[1].(error)
+	return ret0, ret1
 }
 
-// UpdateMultiTxn indicates an expected call of UpdateMultiTxn.
-func (mr *MockRepoMockRecorder[E]) UpdateMultiTxn(txn, keys, entities any) *gomock.Call {
+// UpsertMultiTxn indicates an expected call of UpsertMultiTxn.
+func (mr *MockRepoMockRecorder[E]) UpsertMultiTxn(txn, keys, entities any) *gomock.Call {
 	mr.mock.ctrl.T.Helper()
-	return mr.mock.ctrl.RecordCallWithMethodType(mr.mock, "UpdateMultiTxn", reflect.TypeOf((*MockRepo[E])(nil).UpdateMultiTxn), txn, keys, entities)
+	return mr.mock.ctrl.RecordCallWithMethodType(mr.mock, "UpsertMultiTxn", reflect.TypeOf((*MockRepo[E])(nil).UpsertMultiTxn), txn, keys, entities)
 }
 
-// UpdateTxn mocks base method.
-func (m *MockRepo[E]) UpdateTxn(txn query.Transaction, key *datastore.Key, entity *E) error {
+// UpsertTxn mocks base method.
+func (m *MockRepo[E]) UpsertTxn(txn query.Transaction, key *datastore.Key, entity *E) (*datastore.PendingKey, error) {
 	m.ctrl.T.Helper()
-	ret := m.ctrl.Call(m, "UpdateTxn", txn, key, entity)
-	ret0, _ := ret[0].(error)
-	return ret0
+	ret := m.ctrl.Call(m, "UpsertTxn", txn, key, entity)
+	ret0, _ := ret[0].(*datastore.PendingKey)
+	ret1, _ := ret[1].(error)
+	return ret0, ret1
 }
 
-// UpdateTxn indicates an expected call of UpdateTxn.
-func (mr *MockRepoMockRecorder[E]) UpdateTxn(txn, key, entity any) *gomock.Call {
+// UpsertTxn indicates an expected call of UpsertTxn.
+func (mr *MockRepoMockRecorder[E]) UpsertTxn(txn, key, entity any) *gomock.Call {
 	mr.mock.ctrl.T.Helper()
-	return mr.mock.ctrl.RecordCallWithMethodType(mr.mock, "UpdateTxn", reflect.TypeOf((*MockRepo[E])(nil).UpdateTxn), txn, key, entity)
+	return mr.mock.ctrl.RecordCallWithMethodType(mr.mock, "UpsertTxn", reflect.TypeOf((*MockRepo[E])(nil).UpsertTxn), txn, key, entity)
 }

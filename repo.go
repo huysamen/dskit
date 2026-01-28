@@ -10,14 +10,10 @@ import (
 
 type Repo[E any] interface {
 	Client() Client
-	Create(ctx context.Context, ancestor *datastore.Key, entity *E) (*datastore.Key, error)
-	CreateTxn(txn q.Transaction, ancestor *datastore.Key, entity *E) (*datastore.PendingKey, error)
-	CreateWithKey(ctx context.Context, key *datastore.Key, entity *E) (*datastore.Key, error)
-	CreateWithKeyTxn(txn q.Transaction, key *datastore.Key, entity *E) (*datastore.PendingKey, error)
-	CreateMulti(ctx context.Context, ancestor *datastore.Key, entities []*E) ([]*datastore.Key, error)
-	CreateMultiTxn(txn q.Transaction, ancestor *datastore.Key, entities []*E) ([]*datastore.PendingKey, error)
-	CreateMultiWithKeys(ctx context.Context, keys []*datastore.Key, entities []*E) ([]*datastore.Key, error)
-	CreateMultiWithKeysTxn(txn q.Transaction, keys []*datastore.Key, entities []*E) ([]*datastore.PendingKey, error)
+	Upsert(ctx context.Context, key *datastore.Key, entity *E) (*datastore.Key, error)
+	UpsertTxn(txn q.Transaction, key *datastore.Key, entity *E) (*datastore.PendingKey, error)
+	UpsertMulti(ctx context.Context, keys []*datastore.Key, entities []*E) ([]*datastore.Key, error)
+	UpsertMultiTxn(txn q.Transaction, keys []*datastore.Key, entities []*E) ([]*datastore.PendingKey, error)
 	Read(ctx context.Context, key *datastore.Key) (*E, error)
 	ReadTxn(txn q.Transaction, key *datastore.Key) (*E, error)
 	ReadMulti(ctx context.Context, keys []*datastore.Key) ([]*E, error)
@@ -38,10 +34,6 @@ type Repo[E any] interface {
 	ListPageProjectionTxn(ctx context.Context, txn q.Transaction, ancestor *datastore.Key, limit int, offset int, generate q.Generator[any], fields ...string) ([]*any, *datastore.Cursor, error)
 	ListAllProjection(ctx context.Context, ancestor *datastore.Key, generate q.Generator[any], fields ...string) ([]*any, error)
 	ListAllProjectionTxn(ctx context.Context, txn q.Transaction, ancestor *datastore.Key, generate q.Generator[any], fields ...string) ([]*any, error)
-	Update(ctx context.Context, key *datastore.Key, entity *E) error
-	UpdateTxn(txn q.Transaction, key *datastore.Key, entity *E) error
-	UpdateMulti(ctx context.Context, keys []*datastore.Key, entities []*E) error
-	UpdateMultiTxn(txn q.Transaction, keys []*datastore.Key, entities []*E) error
 	Delete(ctx context.Context, key *datastore.Key) error
 	DeleteTxn(txn q.Transaction, key *datastore.Key) error
 	DeleteMulti(ctx context.Context, keys []*datastore.Key) error
@@ -66,64 +58,20 @@ func (r *repo[E]) Client() Client {
 	return r.client
 }
 
-func (r *repo[E]) Create(ctx context.Context, ancestor *datastore.Key, entity *E) (*datastore.Key, error) {
-	return q.Create(ctx, r.client, datastore.IncompleteKey(r.kind, ancestor), entity)
+func (r *repo[E]) Upsert(ctx context.Context, key *datastore.Key, entity *E) (*datastore.Key, error) {
+	return q.Upsert(ctx, r.client, key, entity)
 }
 
-func (r *repo[E]) CreateTxn(txn q.Transaction, ancestor *datastore.Key, entity *E) (*datastore.PendingKey, error) {
-	return q.CreateTxn(txn, datastore.IncompleteKey(r.kind, ancestor), entity)
+func (r *repo[E]) UpsertTxn(txn q.Transaction, key *datastore.Key, entity *E) (*datastore.PendingKey, error) {
+	return q.UpsertTxn(txn, key, entity)
 }
 
-func (r *repo[E]) CreateWithKey(ctx context.Context, key *datastore.Key, entity *E) (*datastore.Key, error) {
-	return q.Create(ctx, r.client, key, entity)
+func (r *repo[E]) UpsertMulti(ctx context.Context, keys []*datastore.Key, entities []*E) ([]*datastore.Key, error) {
+	return q.UpsertMulti(ctx, r.client, keys, entities)
 }
 
-func (r *repo[E]) CreateWithKeyTxn(txn q.Transaction, key *datastore.Key, entity *E) (*datastore.PendingKey, error) {
-	return q.CreateTxn(txn, key, entity)
-}
-
-func (r *repo[E]) CreateMulti(ctx context.Context, ancestor *datastore.Key, entities []*E) ([]*datastore.Key, error) {
-	if len(entities) == 0 {
-		return make([]*datastore.Key, 0), nil
-	}
-
-	keys := make([]*datastore.Key, len(entities))
-
-	for i := range entities {
-		keys[i] = datastore.IncompleteKey(r.kind, ancestor)
-	}
-
-	return q.CreateMulti(ctx, r.client, keys, entities)
-}
-
-func (r *repo[E]) CreateMultiTxn(txn q.Transaction, ancestor *datastore.Key, entities []*E) ([]*datastore.PendingKey, error) {
-	if len(entities) == 0 {
-		return make([]*datastore.PendingKey, 0), nil
-	}
-
-	keys := make([]*datastore.Key, len(entities))
-
-	for i := range entities {
-		keys[i] = datastore.IncompleteKey(r.kind, ancestor)
-	}
-
-	return q.CreateMultiTxn(txn, keys, entities)
-}
-
-func (r *repo[E]) CreateMultiWithKeys(ctx context.Context, keys []*datastore.Key, entities []*E) ([]*datastore.Key, error) {
-	if len(keys) == 0 {
-		return make([]*datastore.Key, 0), nil
-	}
-
-	return q.CreateMulti(ctx, r.client, keys, entities)
-}
-
-func (r *repo[E]) CreateMultiWithKeysTxn(txn q.Transaction, keys []*datastore.Key, entities []*E) ([]*datastore.PendingKey, error) {
-	if len(keys) == 0 {
-		return make([]*datastore.PendingKey, 0), nil
-	}
-
-	return q.CreateMultiTxn(txn, keys, entities)
+func (r *repo[E]) UpsertMultiTxn(txn q.Transaction, keys []*datastore.Key, entities []*E) ([]*datastore.PendingKey, error) {
+	return q.UpsertMultiTxn(txn, keys, entities)
 }
 
 func (r *repo[E]) Read(ctx context.Context, key *datastore.Key) (*E, error) {
@@ -457,38 +405,6 @@ func (r *repo[E]) ListAllProjectionTxn(ctx context.Context, txn q.Transaction, a
 	e, _, err := q.ProjectTxn(ctx, txn, r.client, query, generate, fields...)
 
 	return e, err
-}
-
-func (r *repo[E]) Update(ctx context.Context, key *datastore.Key, entity *E) error {
-	_, err := q.Update(ctx, r.client, key, entity)
-
-	return err
-}
-
-func (r *repo[E]) UpdateTxn(txn q.Transaction, key *datastore.Key, entity *E) error {
-	_, err := q.UpdateTxn(txn, key, entity)
-
-	return err
-}
-
-func (r *repo[E]) UpdateMulti(ctx context.Context, keys []*datastore.Key, entities []*E) error {
-	if len(entities) == 0 {
-		return nil
-	}
-
-	_, err := q.UpdateMulti(ctx, r.client, keys, entities)
-
-	return err
-}
-
-func (r *repo[E]) UpdateMultiTxn(txn q.Transaction, keys []*datastore.Key, entities []*E) error {
-	if len(entities) == 0 {
-		return nil
-	}
-
-	_, err := q.UpdateMultiTxn(txn, keys, entities)
-
-	return err
 }
 
 func (r *repo[E]) Delete(ctx context.Context, key *datastore.Key) error {
