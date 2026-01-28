@@ -57,6 +57,66 @@ func (mr *MockRepoMockRecorder[E]) Client() *gomock.Call {
 	return mr.mock.ctrl.RecordCallWithMethodType(mr.mock, "Client", reflect.TypeOf((*MockRepo[E])(nil).Client))
 }
 
+// Count mocks base method.
+func (m *MockRepo[E]) Count(ctx context.Context, ancestor *datastore.Key) (int64, error) {
+	m.ctrl.T.Helper()
+	ret := m.ctrl.Call(m, "Count", ctx, ancestor)
+	ret0, _ := ret[0].(int64)
+	ret1, _ := ret[1].(error)
+	return ret0, ret1
+}
+
+// Count indicates an expected call of Count.
+func (mr *MockRepoMockRecorder[E]) Count(ctx, ancestor any) *gomock.Call {
+	mr.mock.ctrl.T.Helper()
+	return mr.mock.ctrl.RecordCallWithMethodType(mr.mock, "Count", reflect.TypeOf((*MockRepo[E])(nil).Count), ctx, ancestor)
+}
+
+// CountForQuery mocks base method.
+func (m *MockRepo[E]) CountForQuery(ctx context.Context, arg1 *datastore.Query) (int64, error) {
+	m.ctrl.T.Helper()
+	ret := m.ctrl.Call(m, "CountForQuery", ctx, arg1)
+	ret0, _ := ret[0].(int64)
+	ret1, _ := ret[1].(error)
+	return ret0, ret1
+}
+
+// CountForQuery indicates an expected call of CountForQuery.
+func (mr *MockRepoMockRecorder[E]) CountForQuery(ctx, arg1 any) *gomock.Call {
+	mr.mock.ctrl.T.Helper()
+	return mr.mock.ctrl.RecordCallWithMethodType(mr.mock, "CountForQuery", reflect.TypeOf((*MockRepo[E])(nil).CountForQuery), ctx, arg1)
+}
+
+// CountForQueryTxn mocks base method.
+func (m *MockRepo[E]) CountForQueryTxn(ctx context.Context, txn query.Transaction, arg2 *datastore.Query) (int64, error) {
+	m.ctrl.T.Helper()
+	ret := m.ctrl.Call(m, "CountForQueryTxn", ctx, txn, arg2)
+	ret0, _ := ret[0].(int64)
+	ret1, _ := ret[1].(error)
+	return ret0, ret1
+}
+
+// CountForQueryTxn indicates an expected call of CountForQueryTxn.
+func (mr *MockRepoMockRecorder[E]) CountForQueryTxn(ctx, txn, arg2 any) *gomock.Call {
+	mr.mock.ctrl.T.Helper()
+	return mr.mock.ctrl.RecordCallWithMethodType(mr.mock, "CountForQueryTxn", reflect.TypeOf((*MockRepo[E])(nil).CountForQueryTxn), ctx, txn, arg2)
+}
+
+// CountTxn mocks base method.
+func (m *MockRepo[E]) CountTxn(ctx context.Context, txn query.Transaction, ancestor *datastore.Key) (int64, error) {
+	m.ctrl.T.Helper()
+	ret := m.ctrl.Call(m, "CountTxn", ctx, txn, ancestor)
+	ret0, _ := ret[0].(int64)
+	ret1, _ := ret[1].(error)
+	return ret0, ret1
+}
+
+// CountTxn indicates an expected call of CountTxn.
+func (mr *MockRepoMockRecorder[E]) CountTxn(ctx, txn, ancestor any) *gomock.Call {
+	mr.mock.ctrl.T.Helper()
+	return mr.mock.ctrl.RecordCallWithMethodType(mr.mock, "CountTxn", reflect.TypeOf((*MockRepo[E])(nil).CountTxn), ctx, txn, ancestor)
+}
+
 // Delete mocks base method.
 func (m *MockRepo[E]) Delete(ctx context.Context, key *datastore.Key) error {
 	m.ctrl.T.Helper()
@@ -111,6 +171,66 @@ func (m *MockRepo[E]) DeleteTxn(txn query.Transaction, key *datastore.Key) error
 func (mr *MockRepoMockRecorder[E]) DeleteTxn(txn, key any) *gomock.Call {
 	mr.mock.ctrl.T.Helper()
 	return mr.mock.ctrl.RecordCallWithMethodType(mr.mock, "DeleteTxn", reflect.TypeOf((*MockRepo[E])(nil).DeleteTxn), txn, key)
+}
+
+// Exists mocks base method.
+func (m *MockRepo[E]) Exists(ctx context.Context, key *datastore.Key) (bool, error) {
+	m.ctrl.T.Helper()
+	ret := m.ctrl.Call(m, "Exists", ctx, key)
+	ret0, _ := ret[0].(bool)
+	ret1, _ := ret[1].(error)
+	return ret0, ret1
+}
+
+// Exists indicates an expected call of Exists.
+func (mr *MockRepoMockRecorder[E]) Exists(ctx, key any) *gomock.Call {
+	mr.mock.ctrl.T.Helper()
+	return mr.mock.ctrl.RecordCallWithMethodType(mr.mock, "Exists", reflect.TypeOf((*MockRepo[E])(nil).Exists), ctx, key)
+}
+
+// ExistsForQuery mocks base method.
+func (m *MockRepo[E]) ExistsForQuery(ctx context.Context, arg1 *datastore.Query) (bool, error) {
+	m.ctrl.T.Helper()
+	ret := m.ctrl.Call(m, "ExistsForQuery", ctx, arg1)
+	ret0, _ := ret[0].(bool)
+	ret1, _ := ret[1].(error)
+	return ret0, ret1
+}
+
+// ExistsForQuery indicates an expected call of ExistsForQuery.
+func (mr *MockRepoMockRecorder[E]) ExistsForQuery(ctx, arg1 any) *gomock.Call {
+	mr.mock.ctrl.T.Helper()
+	return mr.mock.ctrl.RecordCallWithMethodType(mr.mock, "ExistsForQuery", reflect.TypeOf((*MockRepo[E])(nil).ExistsForQuery), ctx, arg1)
+}
+
+// ExistsForQueryTxn mocks base method.
+func (m *MockRepo[E]) ExistsForQueryTxn(ctx context.Context, txn query.Transaction, arg2 *datastore.Query) (bool, error) {
+	m.ctrl.T.Helper()
+	ret := m.ctrl.Call(m, "ExistsForQueryTxn", ctx, txn, arg2)
+	ret0, _ := ret[0].(bool)
+	ret1, _ := ret[1].(error)
+	return ret0, ret1
+}
+
+// ExistsForQueryTxn indicates an expected call of ExistsForQueryTxn.
+func (mr *MockRepoMockRecorder[E]) ExistsForQueryTxn(ctx, txn, arg2 any) *gomock.Call {
+	mr.mock.ctrl.T.Helper()
+	return mr.mock.ctrl.RecordCallWithMethodType(mr.mock, "ExistsForQueryTxn", reflect.TypeOf((*MockRepo[E])(nil).ExistsForQueryTxn), ctx, txn, arg2)
+}
+
+// ExistsTxn mocks base method.
+func (m *MockRepo[E]) ExistsTxn(ctx context.Context, txn query.Transaction, key *datastore.Key) (bool, error) {
+	m.ctrl.T.Helper()
+	ret := m.ctrl.Call(m, "ExistsTxn", ctx, txn, key)
+	ret0, _ := ret[0].(bool)
+	ret1, _ := ret[1].(error)
+	return ret0, ret1
+}
+
+// ExistsTxn indicates an expected call of ExistsTxn.
+func (mr *MockRepoMockRecorder[E]) ExistsTxn(ctx, txn, key any) *gomock.Call {
+	mr.mock.ctrl.T.Helper()
+	return mr.mock.ctrl.RecordCallWithMethodType(mr.mock, "ExistsTxn", reflect.TypeOf((*MockRepo[E])(nil).ExistsTxn), ctx, txn, key)
 }
 
 // List mocks base method.

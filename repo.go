@@ -52,13 +52,26 @@ type Projector[E any] interface {
 	ListAllProjectionTxn(ctx context.Context, txn q.Transaction, ancestor *datastore.Key, generate q.Generator[any], fields ...string) ([]*any, error)
 }
 
-// Repo provides full CRUD operations for entities, composing Reader, Writer, Lister, and Projector.
+// Checker provides existence and count operations.
+type Checker[E any] interface {
+	Exists(ctx context.Context, key *datastore.Key) (bool, error)
+	ExistsTxn(ctx context.Context, txn q.Transaction, key *datastore.Key) (bool, error)
+	ExistsForQuery(ctx context.Context, query *datastore.Query) (bool, error)
+	ExistsForQueryTxn(ctx context.Context, txn q.Transaction, query *datastore.Query) (bool, error)
+	Count(ctx context.Context, ancestor *datastore.Key) (int64, error)
+	CountTxn(ctx context.Context, txn q.Transaction, ancestor *datastore.Key) (int64, error)
+	CountForQuery(ctx context.Context, query *datastore.Query) (int64, error)
+	CountForQueryTxn(ctx context.Context, txn q.Transaction, query *datastore.Query) (int64, error)
+}
+
+// Repo provides full CRUD operations for entities, composing Reader, Writer, Lister, Projector, and Checker.
 type Repo[E any] interface {
 	Client() Client
 	Reader[E]
 	Writer[E]
 	Lister[E]
 	Projector[E]
+	Checker[E]
 }
 
 type CRUD[E any] = Repo[E]
@@ -343,4 +356,38 @@ func (r *repo[E]) DeleteMulti(ctx context.Context, keys []*datastore.Key) error 
 
 func (r *repo[E]) DeleteMultiTxn(txn q.Transaction, keys []*datastore.Key) error {
 	return q.DeleteMultiTxn(txn, keys)
+}
+
+func (r *repo[E]) Exists(ctx context.Context, key *datastore.Key) (bool, error) {
+	return q.Exists(ctx, r.client, key)
+}
+
+func (r *repo[E]) ExistsTxn(ctx context.Context, txn q.Transaction, key *datastore.Key) (bool, error) {
+	return q.ExistsTxn(ctx, txn, key)
+}
+
+func (r *repo[E]) ExistsForQuery(ctx context.Context, query *datastore.Query) (bool, error) {
+	return q.ExistsForQuery(ctx, r.client, query)
+}
+
+func (r *repo[E]) ExistsForQueryTxn(ctx context.Context, txn q.Transaction, query *datastore.Query) (bool, error) {
+	return q.ExistsForQueryTxn(ctx, txn, r.client, query)
+}
+
+func (r *repo[E]) Count(ctx context.Context, ancestor *datastore.Key) (int64, error) {
+	query := r.newQuery(ancestor, 0, 0)
+	return q.CountForQuery(ctx, r.client, query)
+}
+
+func (r *repo[E]) CountTxn(ctx context.Context, txn q.Transaction, ancestor *datastore.Key) (int64, error) {
+	query := r.newQuery(ancestor, 0, 0)
+	return q.CountForQueryTxn(ctx, txn, r.client, query)
+}
+
+func (r *repo[E]) CountForQuery(ctx context.Context, query *datastore.Query) (int64, error) {
+	return q.CountForQuery(ctx, r.client, query)
+}
+
+func (r *repo[E]) CountForQueryTxn(ctx context.Context, txn q.Transaction, query *datastore.Query) (int64, error) {
+	return q.CountForQueryTxn(ctx, txn, r.client, query)
 }
