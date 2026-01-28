@@ -9,8 +9,9 @@ import (
 )
 
 // Project executes a projection query returning only the specified fields.
+// The returned entities will only have the projected fields populated; other fields will be zero values.
 // Field mismatches are intentionally ignored to support schema evolution.
-func Project[E any](ctx context.Context, client Client, query *datastore.Query, generate Generator[E], fields ...string) ([]*E, *datastore.Cursor, error) {
+func Project[E any](ctx context.Context, client Client, query *datastore.Query, fields ...string) ([]*E, *datastore.Cursor, error) {
 	if err := requiresClient(client); err != nil {
 		return nil, nil, err
 	}
@@ -23,7 +24,7 @@ func Project[E any](ctx context.Context, client Client, query *datastore.Query, 
 	entities := make([]*E, 0, defaultQueryAllocationSize)
 
 	for {
-		e := generate()
+		e := new(E)
 
 		_, err := it.Next(e)
 		if errors.Is(err, iterator.Done) {
@@ -54,8 +55,9 @@ func Project[E any](ctx context.Context, client Client, query *datastore.Query, 
 }
 
 // ProjectTxn executes a projection query within a transaction.
+// The returned entities will only have the projected fields populated; other fields will be zero values.
 // Field mismatches are intentionally ignored to support schema evolution.
-func ProjectTxn[E any](ctx context.Context, txn Transaction, client Client, query *datastore.Query, generate Generator[E], fields ...string) ([]*E, *datastore.Cursor, error) {
+func ProjectTxn[E any](ctx context.Context, txn Transaction, client Client, query *datastore.Query, fields ...string) ([]*E, *datastore.Cursor, error) {
 	if err := requiresTransaction(txn); err != nil {
 		return nil, nil, err
 	}
@@ -68,7 +70,7 @@ func ProjectTxn[E any](ctx context.Context, txn Transaction, client Client, quer
 	entities := make([]*E, 0, defaultQueryAllocationSize)
 
 	for {
-		e := generate()
+		e := new(E)
 
 		_, err := it.Next(e)
 		if errors.Is(err, iterator.Done) {
@@ -98,8 +100,8 @@ func ProjectTxn[E any](ctx context.Context, txn Transaction, client Client, quer
 	return entities, &c, nil
 }
 
-func ProjectOne[E any](ctx context.Context, client Client, query *datastore.Query, generate Generator[E], fields ...string) (*E, error) {
-	entities, _, err := Project(ctx, client, query, generate, fields...)
+func ProjectOne[E any](ctx context.Context, client Client, query *datastore.Query, fields ...string) (*E, error) {
+	entities, _, err := Project[E](ctx, client, query, fields...)
 	if err != nil {
 		return nil, err
 	}
@@ -111,8 +113,8 @@ func ProjectOne[E any](ctx context.Context, client Client, query *datastore.Quer
 	return entities[0], nil
 }
 
-func ProjectOneTxn[E any](ctx context.Context, txn Transaction, client Client, query *datastore.Query, generate Generator[E], fields ...string) (*E, error) {
-	entities, _, err := ProjectTxn(ctx, txn, client, query, generate, fields...)
+func ProjectOneTxn[E any](ctx context.Context, txn Transaction, client Client, query *datastore.Query, fields ...string) (*E, error) {
+	entities, _, err := ProjectTxn[E](ctx, txn, client, query, fields...)
 	if err != nil {
 		return nil, err
 	}

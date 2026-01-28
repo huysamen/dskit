@@ -43,13 +43,14 @@ type Lister[E any] interface {
 }
 
 // Projector provides projection query operations.
+// Projection queries return entities with only the specified fields populated; other fields will be zero values.
 type Projector[E any] interface {
-	ListProjection(ctx context.Context, ancestor *datastore.Key, limit int, cursor string, generate q.Generator[any], fields ...string) ([]*any, error)
-	ListProjectionTxn(ctx context.Context, txn q.Transaction, ancestor *datastore.Key, generate q.Generator[any], fields ...string) ([]*any, error)
-	ListPageProjection(ctx context.Context, ancestor *datastore.Key, limit int, offset int, generate q.Generator[any], fields ...string) ([]*any, *datastore.Cursor, error)
-	ListPageProjectionTxn(ctx context.Context, txn q.Transaction, ancestor *datastore.Key, limit int, offset int, generate q.Generator[any], fields ...string) ([]*any, *datastore.Cursor, error)
-	ListAllProjection(ctx context.Context, ancestor *datastore.Key, generate q.Generator[any], fields ...string) ([]*any, error)
-	ListAllProjectionTxn(ctx context.Context, txn q.Transaction, ancestor *datastore.Key, generate q.Generator[any], fields ...string) ([]*any, error)
+	ListProjection(ctx context.Context, ancestor *datastore.Key, limit int, cursor string, fields ...string) ([]*E, *datastore.Cursor, error)
+	ListProjectionTxn(ctx context.Context, txn q.Transaction, ancestor *datastore.Key, limit int, cursor string, fields ...string) ([]*E, *datastore.Cursor, error)
+	ListPageProjection(ctx context.Context, ancestor *datastore.Key, limit int, offset int, fields ...string) ([]*E, *datastore.Cursor, error)
+	ListPageProjectionTxn(ctx context.Context, txn q.Transaction, ancestor *datastore.Key, limit int, offset int, fields ...string) ([]*E, *datastore.Cursor, error)
+	ListAllProjection(ctx context.Context, ancestor *datastore.Key, fields ...string) ([]*E, error)
+	ListAllProjectionTxn(ctx context.Context, txn q.Transaction, ancestor *datastore.Key, fields ...string) ([]*E, error)
 }
 
 // Checker provides existence and count operations.
@@ -74,9 +75,27 @@ type Aggregator[E any] interface {
 	AggregateTxn(ctx context.Context, txn q.Transaction, ancestor *datastore.Key, sumFields, avgFields []string) (*q.AggregationResult, error)
 }
 
-// Repo provides full CRUD operations for entities, composing Reader, Writer, Lister, Projector, Checker, and Aggregator.
+// KeyBuilder provides convenience methods for creating datastore keys.
+// All methods use the repo's entity kind automatically.
+type KeyBuilder interface {
+	// NewKey creates a key with a string name.
+	NewKey(name string) *datastore.Key
+	// NewKeyWithParent creates a key with a string name and parent.
+	NewKeyWithParent(name string, parent *datastore.Key) *datastore.Key
+	// NewIDKey creates a key with an integer ID.
+	NewIDKey(id int64) *datastore.Key
+	// NewIDKeyWithParent creates a key with an integer ID and parent.
+	NewIDKeyWithParent(id int64, parent *datastore.Key) *datastore.Key
+	// IncompleteKey creates an incomplete key (ID will be auto-assigned on insert).
+	IncompleteKey() *datastore.Key
+	// IncompleteKeyWithParent creates an incomplete key with a parent.
+	IncompleteKeyWithParent(parent *datastore.Key) *datastore.Key
+}
+
+// Repo provides full CRUD operations for entities, composing Reader, Writer, Lister, Projector, Checker, Aggregator, and KeyBuilder.
 type Repo[E any] interface {
 	Client() Client
+	KeyBuilder
 	Reader[E]
 	Writer[E]
 	Lister[E]
@@ -101,6 +120,30 @@ func NewCRUDRepo[E any](client Client, kind string) Repo[E] {
 
 func (r *repo[E]) Client() Client {
 	return r.client
+}
+
+func (r *repo[E]) NewKey(name string) *datastore.Key {
+	return datastore.NameKey(r.kind, name, nil)
+}
+
+func (r *repo[E]) NewKeyWithParent(name string, parent *datastore.Key) *datastore.Key {
+	return datastore.NameKey(r.kind, name, parent)
+}
+
+func (r *repo[E]) NewIDKey(id int64) *datastore.Key {
+	return datastore.IDKey(r.kind, id, nil)
+}
+
+func (r *repo[E]) NewIDKeyWithParent(id int64, parent *datastore.Key) *datastore.Key {
+	return datastore.IDKey(r.kind, id, parent)
+}
+
+func (r *repo[E]) IncompleteKey() *datastore.Key {
+	return datastore.IncompleteKey(r.kind, nil)
+}
+
+func (r *repo[E]) IncompleteKeyWithParent(parent *datastore.Key) *datastore.Key {
+	return datastore.IncompleteKey(r.kind, parent)
 }
 
 func (r *repo[E]) newQuery(ancestor *datastore.Key, limit, offset int) *datastore.Query {
@@ -312,44 +355,43 @@ func (r *repo[E]) ListAllKeysTxn(ctx context.Context, txn q.Transaction, ancesto
 	return keys, err
 }
 
-func (r *repo[E]) ListProjection(ctx context.Context, ancestor *datastore.Key, limit int, cursor string, generate q.Generator[any], fields ...string) ([]*any, error) {
+func (r *repo[E]) ListProjection(ctx context.Context, ancestor *datastore.Key, limit int, cursor string, fields ...string) ([]*E, *datastore.Cursor, error) {
 	query, err := r.newQueryWithCursor(ancestor, limit, cursor)
 	if err != nil {
-		return nil, err
+		return nil, nil, err
 	}
 
-	e, _, err := q.Project(ctx, r.client, query, generate, fields...)
-	return e, err
+	return q.Project[E](ctx, r.client, query, fields...)
 }
 
-func (r *repo[E]) ListProjectionTxn(ctx context.Context, txn q.Transaction, ancestor *datastore.Key, generate q.Generator[any], fields ...string) ([]*any, error) {
-	query := r.newQuery(ancestor, 0, 0)
-	e, _, err := q.ProjectTxn(ctx, txn, r.client, query, generate, fields...)
-	return e, err
+func (r *repo[E]) ListProjectionTxn(ctx context.Context, txn q.Transaction, ancestor *datastore.Key, limit int, cursor string, fields ...string) ([]*E, *datastore.Cursor, error) {
+	query, err := r.newQueryWithCursor(ancestor, limit, cursor)
+	if err != nil {
+		return nil, nil, err
+	}
+
+	return q.ProjectTxn[E](ctx, txn, r.client, query, fields...)
 }
 
-func (r *repo[E]) ListPageProjection(ctx context.Context, ancestor *datastore.Key, limit int, offset int, generate q.Generator[any], fields ...string) ([]*any, *datastore.Cursor, error) {
+func (r *repo[E]) ListPageProjection(ctx context.Context, ancestor *datastore.Key, limit int, offset int, fields ...string) ([]*E, *datastore.Cursor, error) {
 	query := r.newQuery(ancestor, limit, offset)
-	return q.Project(ctx, r.client, query, generate, fields...)
+	return q.Project[E](ctx, r.client, query, fields...)
 }
 
-func (r *repo[E]) ListPageProjectionTxn(ctx context.Context, txn q.Transaction, ancestor *datastore.Key, limit int, offset int, generate q.Generator[any], fields ...string) ([]*any, *datastore.Cursor, error) {
+func (r *repo[E]) ListPageProjectionTxn(ctx context.Context, txn q.Transaction, ancestor *datastore.Key, limit int, offset int, fields ...string) ([]*E, *datastore.Cursor, error) {
 	query := r.newQuery(ancestor, limit, offset)
-
-	e, c, err := q.ProjectTxn(ctx, txn, r.client, query, generate, fields...)
-
-	return e, c, err
+	return q.ProjectTxn[E](ctx, txn, r.client, query, fields...)
 }
 
-func (r *repo[E]) ListAllProjection(ctx context.Context, ancestor *datastore.Key, generate q.Generator[any], fields ...string) ([]*any, error) {
+func (r *repo[E]) ListAllProjection(ctx context.Context, ancestor *datastore.Key, fields ...string) ([]*E, error) {
 	query := r.newQuery(ancestor, 0, 0)
-	e, _, err := q.Project(ctx, r.client, query, generate, fields...)
+	e, _, err := q.Project[E](ctx, r.client, query, fields...)
 	return e, err
 }
 
-func (r *repo[E]) ListAllProjectionTxn(ctx context.Context, txn q.Transaction, ancestor *datastore.Key, generate q.Generator[any], fields ...string) ([]*any, error) {
+func (r *repo[E]) ListAllProjectionTxn(ctx context.Context, txn q.Transaction, ancestor *datastore.Key, fields ...string) ([]*E, error) {
 	query := r.newQuery(ancestor, 0, 0)
-	e, _, err := q.ProjectTxn(ctx, txn, r.client, query, generate, fields...)
+	e, _, err := q.ProjectTxn[E](ctx, txn, r.client, query, fields...)
 	return e, err
 }
 

@@ -1,7 +1,6 @@
 package query
 
 import (
-	"errors"
 	"fmt"
 	"reflect"
 
@@ -10,11 +9,11 @@ import (
 
 func requiresClient(client Client) error {
 	if client == nil {
-		return errors.New("client cannot be nil")
+		return ErrNilClient
 	}
 
 	if client.Client() == nil {
-		return errors.New("client datastore cannot be nil")
+		return ErrNilDatastoreClient
 	}
 
 	return nil
@@ -22,7 +21,7 @@ func requiresClient(client Client) error {
 
 func requiresKey(key *datastore.Key) error {
 	if key == nil {
-		return errors.New("key cannot be nil")
+		return ErrNilKey
 	}
 
 	return nil
@@ -30,7 +29,7 @@ func requiresKey(key *datastore.Key) error {
 
 func requiresKeys(keys []*datastore.Key) error {
 	if keys == nil {
-		return errors.New("keys cannot be nil")
+		return ErrNilKeys
 	}
 
 	for _, k := range keys {
@@ -44,21 +43,21 @@ func requiresKeys(keys []*datastore.Key) error {
 
 func requiresEntity(entity any) error {
 	if entity == nil {
-		return errors.New("entity is nil")
+		return ErrNilEntity
 	}
 
 	v := reflect.ValueOf(entity)
 
 	if v.Kind() != reflect.Pointer {
-		return fmt.Errorf("entity must be a pointer to a struct, got %T", entity)
+		return fmt.Errorf("%w: got %T", ErrInvalidEntityType, entity)
 	}
 
 	if v.IsNil() {
-		return errors.New("entity pointer is nil")
+		return ErrNilEntityPointer
 	}
 
 	if v.Elem().Kind() != reflect.Struct {
-		return fmt.Errorf("entity must point to a struct, got pointer to %s", v.Elem().Kind())
+		return fmt.Errorf("%w: got pointer to %s", ErrInvalidEntityType, v.Elem().Kind())
 	}
 
 	return nil
@@ -66,7 +65,7 @@ func requiresEntity(entity any) error {
 
 func requiresEntities[E any](entities []*E) error {
 	if entities == nil {
-		return errors.New("entities cannot be nil")
+		return ErrNilEntities
 	}
 
 	for _, e := range entities {
@@ -80,7 +79,7 @@ func requiresEntities[E any](entities []*E) error {
 
 func requiresEqualLength[E any](keys []*datastore.Key, entities []*E) error {
 	if len(keys) != len(entities) {
-		return errors.New("keys and entities must have the same length")
+		return ErrLengthMismatch
 	}
 
 	return nil
@@ -88,11 +87,11 @@ func requiresEqualLength[E any](keys []*datastore.Key, entities []*E) error {
 
 func requiresTransaction(txn Transaction) error {
 	if txn == nil {
-		return errors.New("transaction cannot be nil")
+		return ErrNilTransaction
 	}
 
 	if txn.Txn() == nil {
-		return errors.New("transaction datastore cannot be nil")
+		return ErrNilDatastoreTransaction
 	}
 
 	return nil
@@ -100,7 +99,7 @@ func requiresTransaction(txn Transaction) error {
 
 func requiresQuery(query *datastore.Query) error {
 	if query == nil {
-		return errors.New("query cannot be nil")
+		return ErrNilQuery
 	}
 
 	return nil
@@ -108,7 +107,7 @@ func requiresQuery(query *datastore.Query) error {
 
 func requiresField(field string) error {
 	if field == "" {
-		return errors.New("field cannot be empty")
+		return ErrEmptyField
 	}
 
 	return nil
@@ -116,7 +115,7 @@ func requiresField(field string) error {
 
 func requiresFields(fields []string) error {
 	if fields == nil {
-		return errors.New("fields cannot be nil")
+		return ErrNilFields
 	}
 
 	for _, f := range fields {
@@ -130,7 +129,7 @@ func requiresFields(fields []string) error {
 
 func requiresOneField(fields ...[]string) error {
 	if len(fields) == 0 {
-		return errors.New("at least one field slice must be provided")
+		return ErrNoFields
 	}
 
 	found := false
@@ -144,7 +143,7 @@ func requiresOneField(fields ...[]string) error {
 	}
 
 	if !found {
-		return errors.New("at least one field must be provided")
+		return ErrNoFields
 	}
 
 	return nil

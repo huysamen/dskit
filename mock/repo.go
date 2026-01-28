@@ -293,6 +293,34 @@ func (mr *MockRepoMockRecorder[E]) ExistsTxn(ctx, txn, key any) *gomock.Call {
 	return mr.mock.ctrl.RecordCallWithMethodType(mr.mock, "ExistsTxn", reflect.TypeOf((*MockRepo[E])(nil).ExistsTxn), ctx, txn, key)
 }
 
+// IncompleteKey mocks base method.
+func (m *MockRepo[E]) IncompleteKey() *datastore.Key {
+	m.ctrl.T.Helper()
+	ret := m.ctrl.Call(m, "IncompleteKey")
+	ret0, _ := ret[0].(*datastore.Key)
+	return ret0
+}
+
+// IncompleteKey indicates an expected call of IncompleteKey.
+func (mr *MockRepoMockRecorder[E]) IncompleteKey() *gomock.Call {
+	mr.mock.ctrl.T.Helper()
+	return mr.mock.ctrl.RecordCallWithMethodType(mr.mock, "IncompleteKey", reflect.TypeOf((*MockRepo[E])(nil).IncompleteKey))
+}
+
+// IncompleteKeyWithParent mocks base method.
+func (m *MockRepo[E]) IncompleteKeyWithParent(parent *datastore.Key) *datastore.Key {
+	m.ctrl.T.Helper()
+	ret := m.ctrl.Call(m, "IncompleteKeyWithParent", parent)
+	ret0, _ := ret[0].(*datastore.Key)
+	return ret0
+}
+
+// IncompleteKeyWithParent indicates an expected call of IncompleteKeyWithParent.
+func (mr *MockRepoMockRecorder[E]) IncompleteKeyWithParent(parent any) *gomock.Call {
+	mr.mock.ctrl.T.Helper()
+	return mr.mock.ctrl.RecordCallWithMethodType(mr.mock, "IncompleteKeyWithParent", reflect.TypeOf((*MockRepo[E])(nil).IncompleteKeyWithParent), parent)
+}
+
 // List mocks base method.
 func (m *MockRepo[E]) List(ctx context.Context, ancestor *datastore.Key, limit int, cursor string) ([]*E, *datastore.Cursor, error) {
 	m.ctrl.T.Helper()
@@ -355,42 +383,42 @@ func (mr *MockRepoMockRecorder[E]) ListAllKeysTxn(ctx, txn, ancestor any) *gomoc
 }
 
 // ListAllProjection mocks base method.
-func (m *MockRepo[E]) ListAllProjection(ctx context.Context, ancestor *datastore.Key, generate query.Generator[any], fields ...string) ([]*any, error) {
+func (m *MockRepo[E]) ListAllProjection(ctx context.Context, ancestor *datastore.Key, fields ...string) ([]*E, error) {
 	m.ctrl.T.Helper()
-	varargs := []any{ctx, ancestor, generate}
+	varargs := []any{ctx, ancestor}
 	for _, a := range fields {
 		varargs = append(varargs, a)
 	}
 	ret := m.ctrl.Call(m, "ListAllProjection", varargs...)
-	ret0, _ := ret[0].([]*any)
+	ret0, _ := ret[0].([]*E)
 	ret1, _ := ret[1].(error)
 	return ret0, ret1
 }
 
 // ListAllProjection indicates an expected call of ListAllProjection.
-func (mr *MockRepoMockRecorder[E]) ListAllProjection(ctx, ancestor, generate any, fields ...any) *gomock.Call {
+func (mr *MockRepoMockRecorder[E]) ListAllProjection(ctx, ancestor any, fields ...any) *gomock.Call {
 	mr.mock.ctrl.T.Helper()
-	varargs := append([]any{ctx, ancestor, generate}, fields...)
+	varargs := append([]any{ctx, ancestor}, fields...)
 	return mr.mock.ctrl.RecordCallWithMethodType(mr.mock, "ListAllProjection", reflect.TypeOf((*MockRepo[E])(nil).ListAllProjection), varargs...)
 }
 
 // ListAllProjectionTxn mocks base method.
-func (m *MockRepo[E]) ListAllProjectionTxn(ctx context.Context, txn query.Transaction, ancestor *datastore.Key, generate query.Generator[any], fields ...string) ([]*any, error) {
+func (m *MockRepo[E]) ListAllProjectionTxn(ctx context.Context, txn query.Transaction, ancestor *datastore.Key, fields ...string) ([]*E, error) {
 	m.ctrl.T.Helper()
-	varargs := []any{ctx, txn, ancestor, generate}
+	varargs := []any{ctx, txn, ancestor}
 	for _, a := range fields {
 		varargs = append(varargs, a)
 	}
 	ret := m.ctrl.Call(m, "ListAllProjectionTxn", varargs...)
-	ret0, _ := ret[0].([]*any)
+	ret0, _ := ret[0].([]*E)
 	ret1, _ := ret[1].(error)
 	return ret0, ret1
 }
 
 // ListAllProjectionTxn indicates an expected call of ListAllProjectionTxn.
-func (mr *MockRepoMockRecorder[E]) ListAllProjectionTxn(ctx, txn, ancestor, generate any, fields ...any) *gomock.Call {
+func (mr *MockRepoMockRecorder[E]) ListAllProjectionTxn(ctx, txn, ancestor any, fields ...any) *gomock.Call {
 	mr.mock.ctrl.T.Helper()
-	varargs := append([]any{ctx, txn, ancestor, generate}, fields...)
+	varargs := append([]any{ctx, txn, ancestor}, fields...)
 	return mr.mock.ctrl.RecordCallWithMethodType(mr.mock, "ListAllProjectionTxn", reflect.TypeOf((*MockRepo[E])(nil).ListAllProjectionTxn), varargs...)
 }
 
@@ -458,44 +486,44 @@ func (mr *MockRepoMockRecorder[E]) ListPage(ctx, ancestor, limit, offset any) *g
 }
 
 // ListPageProjection mocks base method.
-func (m *MockRepo[E]) ListPageProjection(ctx context.Context, ancestor *datastore.Key, limit, offset int, generate query.Generator[any], fields ...string) ([]*any, *datastore.Cursor, error) {
+func (m *MockRepo[E]) ListPageProjection(ctx context.Context, ancestor *datastore.Key, limit, offset int, fields ...string) ([]*E, *datastore.Cursor, error) {
 	m.ctrl.T.Helper()
-	varargs := []any{ctx, ancestor, limit, offset, generate}
+	varargs := []any{ctx, ancestor, limit, offset}
 	for _, a := range fields {
 		varargs = append(varargs, a)
 	}
 	ret := m.ctrl.Call(m, "ListPageProjection", varargs...)
-	ret0, _ := ret[0].([]*any)
+	ret0, _ := ret[0].([]*E)
 	ret1, _ := ret[1].(*datastore.Cursor)
 	ret2, _ := ret[2].(error)
 	return ret0, ret1, ret2
 }
 
 // ListPageProjection indicates an expected call of ListPageProjection.
-func (mr *MockRepoMockRecorder[E]) ListPageProjection(ctx, ancestor, limit, offset, generate any, fields ...any) *gomock.Call {
+func (mr *MockRepoMockRecorder[E]) ListPageProjection(ctx, ancestor, limit, offset any, fields ...any) *gomock.Call {
 	mr.mock.ctrl.T.Helper()
-	varargs := append([]any{ctx, ancestor, limit, offset, generate}, fields...)
+	varargs := append([]any{ctx, ancestor, limit, offset}, fields...)
 	return mr.mock.ctrl.RecordCallWithMethodType(mr.mock, "ListPageProjection", reflect.TypeOf((*MockRepo[E])(nil).ListPageProjection), varargs...)
 }
 
 // ListPageProjectionTxn mocks base method.
-func (m *MockRepo[E]) ListPageProjectionTxn(ctx context.Context, txn query.Transaction, ancestor *datastore.Key, limit, offset int, generate query.Generator[any], fields ...string) ([]*any, *datastore.Cursor, error) {
+func (m *MockRepo[E]) ListPageProjectionTxn(ctx context.Context, txn query.Transaction, ancestor *datastore.Key, limit, offset int, fields ...string) ([]*E, *datastore.Cursor, error) {
 	m.ctrl.T.Helper()
-	varargs := []any{ctx, txn, ancestor, limit, offset, generate}
+	varargs := []any{ctx, txn, ancestor, limit, offset}
 	for _, a := range fields {
 		varargs = append(varargs, a)
 	}
 	ret := m.ctrl.Call(m, "ListPageProjectionTxn", varargs...)
-	ret0, _ := ret[0].([]*any)
+	ret0, _ := ret[0].([]*E)
 	ret1, _ := ret[1].(*datastore.Cursor)
 	ret2, _ := ret[2].(error)
 	return ret0, ret1, ret2
 }
 
 // ListPageProjectionTxn indicates an expected call of ListPageProjectionTxn.
-func (mr *MockRepoMockRecorder[E]) ListPageProjectionTxn(ctx, txn, ancestor, limit, offset, generate any, fields ...any) *gomock.Call {
+func (mr *MockRepoMockRecorder[E]) ListPageProjectionTxn(ctx, txn, ancestor, limit, offset any, fields ...any) *gomock.Call {
 	mr.mock.ctrl.T.Helper()
-	varargs := append([]any{ctx, txn, ancestor, limit, offset, generate}, fields...)
+	varargs := append([]any{ctx, txn, ancestor, limit, offset}, fields...)
 	return mr.mock.ctrl.RecordCallWithMethodType(mr.mock, "ListPageProjectionTxn", reflect.TypeOf((*MockRepo[E])(nil).ListPageProjectionTxn), varargs...)
 }
 
@@ -516,42 +544,44 @@ func (mr *MockRepoMockRecorder[E]) ListPageTxn(ctx, txn, ancestor, limit, offset
 }
 
 // ListProjection mocks base method.
-func (m *MockRepo[E]) ListProjection(ctx context.Context, ancestor *datastore.Key, limit int, cursor string, generate query.Generator[any], fields ...string) ([]*any, error) {
+func (m *MockRepo[E]) ListProjection(ctx context.Context, ancestor *datastore.Key, limit int, cursor string, fields ...string) ([]*E, *datastore.Cursor, error) {
 	m.ctrl.T.Helper()
-	varargs := []any{ctx, ancestor, limit, cursor, generate}
+	varargs := []any{ctx, ancestor, limit, cursor}
 	for _, a := range fields {
 		varargs = append(varargs, a)
 	}
 	ret := m.ctrl.Call(m, "ListProjection", varargs...)
-	ret0, _ := ret[0].([]*any)
-	ret1, _ := ret[1].(error)
-	return ret0, ret1
+	ret0, _ := ret[0].([]*E)
+	ret1, _ := ret[1].(*datastore.Cursor)
+	ret2, _ := ret[2].(error)
+	return ret0, ret1, ret2
 }
 
 // ListProjection indicates an expected call of ListProjection.
-func (mr *MockRepoMockRecorder[E]) ListProjection(ctx, ancestor, limit, cursor, generate any, fields ...any) *gomock.Call {
+func (mr *MockRepoMockRecorder[E]) ListProjection(ctx, ancestor, limit, cursor any, fields ...any) *gomock.Call {
 	mr.mock.ctrl.T.Helper()
-	varargs := append([]any{ctx, ancestor, limit, cursor, generate}, fields...)
+	varargs := append([]any{ctx, ancestor, limit, cursor}, fields...)
 	return mr.mock.ctrl.RecordCallWithMethodType(mr.mock, "ListProjection", reflect.TypeOf((*MockRepo[E])(nil).ListProjection), varargs...)
 }
 
 // ListProjectionTxn mocks base method.
-func (m *MockRepo[E]) ListProjectionTxn(ctx context.Context, txn query.Transaction, ancestor *datastore.Key, generate query.Generator[any], fields ...string) ([]*any, error) {
+func (m *MockRepo[E]) ListProjectionTxn(ctx context.Context, txn query.Transaction, ancestor *datastore.Key, limit int, cursor string, fields ...string) ([]*E, *datastore.Cursor, error) {
 	m.ctrl.T.Helper()
-	varargs := []any{ctx, txn, ancestor, generate}
+	varargs := []any{ctx, txn, ancestor, limit, cursor}
 	for _, a := range fields {
 		varargs = append(varargs, a)
 	}
 	ret := m.ctrl.Call(m, "ListProjectionTxn", varargs...)
-	ret0, _ := ret[0].([]*any)
-	ret1, _ := ret[1].(error)
-	return ret0, ret1
+	ret0, _ := ret[0].([]*E)
+	ret1, _ := ret[1].(*datastore.Cursor)
+	ret2, _ := ret[2].(error)
+	return ret0, ret1, ret2
 }
 
 // ListProjectionTxn indicates an expected call of ListProjectionTxn.
-func (mr *MockRepoMockRecorder[E]) ListProjectionTxn(ctx, txn, ancestor, generate any, fields ...any) *gomock.Call {
+func (mr *MockRepoMockRecorder[E]) ListProjectionTxn(ctx, txn, ancestor, limit, cursor any, fields ...any) *gomock.Call {
 	mr.mock.ctrl.T.Helper()
-	varargs := append([]any{ctx, txn, ancestor, generate}, fields...)
+	varargs := append([]any{ctx, txn, ancestor, limit, cursor}, fields...)
 	return mr.mock.ctrl.RecordCallWithMethodType(mr.mock, "ListProjectionTxn", reflect.TypeOf((*MockRepo[E])(nil).ListProjectionTxn), varargs...)
 }
 
@@ -569,6 +599,62 @@ func (m *MockRepo[E]) ListTxn(ctx context.Context, txn query.Transaction, ancest
 func (mr *MockRepoMockRecorder[E]) ListTxn(ctx, txn, ancestor, limit, cursor any) *gomock.Call {
 	mr.mock.ctrl.T.Helper()
 	return mr.mock.ctrl.RecordCallWithMethodType(mr.mock, "ListTxn", reflect.TypeOf((*MockRepo[E])(nil).ListTxn), ctx, txn, ancestor, limit, cursor)
+}
+
+// NewIDKey mocks base method.
+func (m *MockRepo[E]) NewIDKey(id int64) *datastore.Key {
+	m.ctrl.T.Helper()
+	ret := m.ctrl.Call(m, "NewIDKey", id)
+	ret0, _ := ret[0].(*datastore.Key)
+	return ret0
+}
+
+// NewIDKey indicates an expected call of NewIDKey.
+func (mr *MockRepoMockRecorder[E]) NewIDKey(id any) *gomock.Call {
+	mr.mock.ctrl.T.Helper()
+	return mr.mock.ctrl.RecordCallWithMethodType(mr.mock, "NewIDKey", reflect.TypeOf((*MockRepo[E])(nil).NewIDKey), id)
+}
+
+// NewIDKeyWithParent mocks base method.
+func (m *MockRepo[E]) NewIDKeyWithParent(id int64, parent *datastore.Key) *datastore.Key {
+	m.ctrl.T.Helper()
+	ret := m.ctrl.Call(m, "NewIDKeyWithParent", id, parent)
+	ret0, _ := ret[0].(*datastore.Key)
+	return ret0
+}
+
+// NewIDKeyWithParent indicates an expected call of NewIDKeyWithParent.
+func (mr *MockRepoMockRecorder[E]) NewIDKeyWithParent(id, parent any) *gomock.Call {
+	mr.mock.ctrl.T.Helper()
+	return mr.mock.ctrl.RecordCallWithMethodType(mr.mock, "NewIDKeyWithParent", reflect.TypeOf((*MockRepo[E])(nil).NewIDKeyWithParent), id, parent)
+}
+
+// NewKey mocks base method.
+func (m *MockRepo[E]) NewKey(name string) *datastore.Key {
+	m.ctrl.T.Helper()
+	ret := m.ctrl.Call(m, "NewKey", name)
+	ret0, _ := ret[0].(*datastore.Key)
+	return ret0
+}
+
+// NewKey indicates an expected call of NewKey.
+func (mr *MockRepoMockRecorder[E]) NewKey(name any) *gomock.Call {
+	mr.mock.ctrl.T.Helper()
+	return mr.mock.ctrl.RecordCallWithMethodType(mr.mock, "NewKey", reflect.TypeOf((*MockRepo[E])(nil).NewKey), name)
+}
+
+// NewKeyWithParent mocks base method.
+func (m *MockRepo[E]) NewKeyWithParent(name string, parent *datastore.Key) *datastore.Key {
+	m.ctrl.T.Helper()
+	ret := m.ctrl.Call(m, "NewKeyWithParent", name, parent)
+	ret0, _ := ret[0].(*datastore.Key)
+	return ret0
+}
+
+// NewKeyWithParent indicates an expected call of NewKeyWithParent.
+func (mr *MockRepoMockRecorder[E]) NewKeyWithParent(name, parent any) *gomock.Call {
+	mr.mock.ctrl.T.Helper()
+	return mr.mock.ctrl.RecordCallWithMethodType(mr.mock, "NewKeyWithParent", reflect.TypeOf((*MockRepo[E])(nil).NewKeyWithParent), name, parent)
 }
 
 // Read mocks base method.
