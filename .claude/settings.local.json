@@ -4,7 +4,13 @@
       "Bash(ls:*)",
       "Bash(go build:*)",
       "Bash(task mock:*)",
-      "Bash(go test:*)"
+      "Bash(go test:*)",
+      "Bash(go mod graph:*)",
+      "WebSearch",
+      "Bash(go doc:*)",
+      "Bash(go vet:*)",
+      "Bash(gofmt:*)",
+      "Bash(grep:*)"
     ]
   }
 }

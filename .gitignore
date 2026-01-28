@@ -27,3 +27,6 @@ go.work
 .DS_Store
 
 .data
+
+CLAUDE.md
+.claude/
