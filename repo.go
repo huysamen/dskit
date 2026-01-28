@@ -80,16 +80,16 @@ type Aggregator[E any] interface {
 type KeyBuilder interface {
 	// NewKey creates a key with a string name.
 	NewKey(name string) *datastore.Key
-	// NewKeyWithParent creates a key with a string name and parent.
-	NewKeyWithParent(name string, parent *datastore.Key) *datastore.Key
+	// NewKeyWithAncestor creates a key with a string name and ancestor.
+	NewKeyWithAncestor(name string, ancestor *datastore.Key) *datastore.Key
 	// NewIDKey creates a key with an integer ID.
 	NewIDKey(id int64) *datastore.Key
-	// NewIDKeyWithParent creates a key with an integer ID and parent.
-	NewIDKeyWithParent(id int64, parent *datastore.Key) *datastore.Key
+	// NewIDKeyWithAncestor creates a key with an integer ID and ancestor.
+	NewIDKeyWithAncestor(id int64, ancestor *datastore.Key) *datastore.Key
 	// IncompleteKey creates an incomplete key (ID will be auto-assigned on insert).
 	IncompleteKey() *datastore.Key
-	// IncompleteKeyWithParent creates an incomplete key with a parent.
-	IncompleteKeyWithParent(parent *datastore.Key) *datastore.Key
+	// IncompleteKeyWithAncestor creates an incomplete key with an ancestor.
+	IncompleteKeyWithAncestor(ancestor *datastore.Key) *datastore.Key
 }
 
 // Repo provides full CRUD operations for entities, composing Reader, Writer, Lister, Projector, Checker, Aggregator, and KeyBuilder.
@@ -126,24 +126,24 @@ func (r *repo[E]) NewKey(name string) *datastore.Key {
 	return datastore.NameKey(r.kind, name, nil)
 }
 
-func (r *repo[E]) NewKeyWithParent(name string, parent *datastore.Key) *datastore.Key {
-	return datastore.NameKey(r.kind, name, parent)
+func (r *repo[E]) NewKeyWithAncestor(name string, ancestor *datastore.Key) *datastore.Key {
+	return datastore.NameKey(r.kind, name, ancestor)
 }
 
 func (r *repo[E]) NewIDKey(id int64) *datastore.Key {
 	return datastore.IDKey(r.kind, id, nil)
 }
 
-func (r *repo[E]) NewIDKeyWithParent(id int64, parent *datastore.Key) *datastore.Key {
-	return datastore.IDKey(r.kind, id, parent)
+func (r *repo[E]) NewIDKeyWithAncestor(id int64, ancestor *datastore.Key) *datastore.Key {
+	return datastore.IDKey(r.kind, id, ancestor)
 }
 
 func (r *repo[E]) IncompleteKey() *datastore.Key {
 	return datastore.IncompleteKey(r.kind, nil)
 }
 
-func (r *repo[E]) IncompleteKeyWithParent(parent *datastore.Key) *datastore.Key {
-	return datastore.IncompleteKey(r.kind, parent)
+func (r *repo[E]) IncompleteKeyWithAncestor(ancestor *datastore.Key) *datastore.Key {
+	return datastore.IncompleteKey(r.kind, ancestor)
 }
 
 func (r *repo[E]) newQuery(ancestor *datastore.Key, limit, offset int) *datastore.Query {

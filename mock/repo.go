@@ -307,18 +307,18 @@ func (mr *MockRepoMockRecorder[E]) IncompleteKey() *gomock.Call {
 	return mr.mock.ctrl.RecordCallWithMethodType(mr.mock, "IncompleteKey", reflect.TypeOf((*MockRepo[E])(nil).IncompleteKey))
 }
 
-// IncompleteKeyWithParent mocks base method.
-func (m *MockRepo[E]) IncompleteKeyWithParent(parent *datastore.Key) *datastore.Key {
+// IncompleteKeyWithAncestor mocks base method.
+func (m *MockRepo[E]) IncompleteKeyWithAncestor(ancestor *datastore.Key) *datastore.Key {
 	m.ctrl.T.Helper()
-	ret := m.ctrl.Call(m, "IncompleteKeyWithParent", parent)
+	ret := m.ctrl.Call(m, "IncompleteKeyWithAncestor", ancestor)
 	ret0, _ := ret[0].(*datastore.Key)
 	return ret0
 }
 
-// IncompleteKeyWithParent indicates an expected call of IncompleteKeyWithParent.
-func (mr *MockRepoMockRecorder[E]) IncompleteKeyWithParent(parent any) *gomock.Call {
+// IncompleteKeyWithAncestor indicates an expected call of IncompleteKeyWithAncestor.
+func (mr *MockRepoMockRecorder[E]) IncompleteKeyWithAncestor(ancestor any) *gomock.Call {
 	mr.mock.ctrl.T.Helper()
-	return mr.mock.ctrl.RecordCallWithMethodType(mr.mock, "IncompleteKeyWithParent", reflect.TypeOf((*MockRepo[E])(nil).IncompleteKeyWithParent), parent)
+	return mr.mock.ctrl.RecordCallWithMethodType(mr.mock, "IncompleteKeyWithAncestor", reflect.TypeOf((*MockRepo[E])(nil).IncompleteKeyWithAncestor), ancestor)
 }
 
 // List mocks base method.
@@ -615,18 +615,18 @@ func (mr *MockRepoMockRecorder[E]) NewIDKey(id any) *gomock.Call {
 	return mr.mock.ctrl.RecordCallWithMethodType(mr.mock, "NewIDKey", reflect.TypeOf((*MockRepo[E])(nil).NewIDKey), id)
 }
 
-// NewIDKeyWithParent mocks base method.
-func (m *MockRepo[E]) NewIDKeyWithParent(id int64, parent *datastore.Key) *datastore.Key {
+// NewIDKeyWithAncestor mocks base method.
+func (m *MockRepo[E]) NewIDKeyWithAncestor(id int64, ancestor *datastore.Key) *datastore.Key {
 	m.ctrl.T.Helper()
-	ret := m.ctrl.Call(m, "NewIDKeyWithParent", id, parent)
+	ret := m.ctrl.Call(m, "NewIDKeyWithAncestor", id, ancestor)
 	ret0, _ := ret[0].(*datastore.Key)
 	return ret0
 }
 
-// NewIDKeyWithParent indicates an expected call of NewIDKeyWithParent.
-func (mr *MockRepoMockRecorder[E]) NewIDKeyWithParent(id, parent any) *gomock.Call {
+// NewIDKeyWithAncestor indicates an expected call of NewIDKeyWithAncestor.
+func (mr *MockRepoMockRecorder[E]) NewIDKeyWithAncestor(id, ancestor any) *gomock.Call {
 	mr.mock.ctrl.T.Helper()
-	return mr.mock.ctrl.RecordCallWithMethodType(mr.mock, "NewIDKeyWithParent", reflect.TypeOf((*MockRepo[E])(nil).NewIDKeyWithParent), id, parent)
+	return mr.mock.ctrl.RecordCallWithMethodType(mr.mock, "NewIDKeyWithAncestor", reflect.TypeOf((*MockRepo[E])(nil).NewIDKeyWithAncestor), id, ancestor)
 }
 
 // NewKey mocks base method.
@@ -643,18 +643,18 @@ func (mr *MockRepoMockRecorder[E]) NewKey(name any) *gomock.Call {
 	return mr.mock.ctrl.RecordCallWithMethodType(mr.mock, "NewKey", reflect.TypeOf((*MockRepo[E])(nil).NewKey), name)
 }
 
-// NewKeyWithParent mocks base method.
-func (m *MockRepo[E]) NewKeyWithParent(name string, parent *datastore.Key) *datastore.Key {
+// NewKeyWithAncestor mocks base method.
+func (m *MockRepo[E]) NewKeyWithAncestor(name string, ancestor *datastore.Key) *datastore.Key {
 	m.ctrl.T.Helper()
-	ret := m.ctrl.Call(m, "NewKeyWithParent", name, parent)
+	ret := m.ctrl.Call(m, "NewKeyWithAncestor", name, ancestor)
 	ret0, _ := ret[0].(*datastore.Key)
 	return ret0
 }
 
-// NewKeyWithParent indicates an expected call of NewKeyWithParent.
-func (mr *MockRepoMockRecorder[E]) NewKeyWithParent(name, parent any) *gomock.Call {
+// NewKeyWithAncestor indicates an expected call of NewKeyWithAncestor.
+func (mr *MockRepoMockRecorder[E]) NewKeyWithAncestor(name, ancestor any) *gomock.Call {
 	mr.mock.ctrl.T.Helper()
-	return mr.mock.ctrl.RecordCallWithMethodType(mr.mock, "NewKeyWithParent", reflect.TypeOf((*MockRepo[E])(nil).NewKeyWithParent), name, parent)
+	return mr.mock.ctrl.RecordCallWithMethodType(mr.mock, "NewKeyWithAncestor", reflect.TypeOf((*MockRepo[E])(nil).NewKeyWithAncestor), name, ancestor)
 }
 
 // Read mocks base method.
