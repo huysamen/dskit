@@ -21,7 +21,7 @@ func Exists(ctx context.Context, client Client, key *datastore.Key) (bool, error
 
 	err := client.Client().Get(ctx, key, &result)
 
-	if err == datastore.ErrNoSuchEntity {
+	if errors.Is(err, datastore.ErrNoSuchEntity) {
 		return false, nil
 	}
 
@@ -45,7 +45,7 @@ func ExistsTxn(txn Transaction, key *datastore.Key) (bool, error) {
 
 	err := txn.Txn().Get(key, &result)
 
-	if err == datastore.ErrNoSuchEntity {
+	if errors.Is(err, datastore.ErrNoSuchEntity) {
 		return false, nil
 	}
 
