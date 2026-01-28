@@ -8,6 +8,8 @@ import (
 	"google.golang.org/api/iterator"
 )
 
+// Project executes a projection query returning only the specified fields.
+// Field mismatches are intentionally ignored to support schema evolution.
 func Project[E any](ctx context.Context, client Client, query *datastore.Query, generate Generator[E], fields ...string) ([]*E, *datastore.Cursor, error) {
 	if err := requiresClient(client); err != nil {
 		return nil, nil, err
@@ -51,6 +53,8 @@ func Project[E any](ctx context.Context, client Client, query *datastore.Query, 
 	return entities, &c, nil
 }
 
+// ProjectTxn executes a projection query within a transaction.
+// Field mismatches are intentionally ignored to support schema evolution.
 func ProjectTxn[E any](ctx context.Context, txn Transaction, client Client, query *datastore.Query, generate Generator[E], fields ...string) ([]*E, *datastore.Cursor, error) {
 	if err := requiresTransaction(txn); err != nil {
 		return nil, nil, err

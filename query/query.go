@@ -8,6 +8,10 @@ import (
 	"google.golang.org/api/iterator"
 )
 
+// Query executes a datastore query and returns matching entities.
+// Field mismatches are intentionally ignored to support schema evolution -
+// if the struct has fewer fields than the stored entity, the extra fields
+// are silently dropped. This allows adding/removing fields without migrations.
 func Query[E any](ctx context.Context, client Client, query *datastore.Query) ([]*E, *datastore.Cursor, error) {
 	if err := requiresClient(client); err != nil {
 		return nil, nil, err
@@ -51,6 +55,8 @@ func Query[E any](ctx context.Context, client Client, query *datastore.Query) ([
 	return entities, &c, nil
 }
 
+// QueryTxn executes a datastore query within a transaction.
+// Field mismatches are intentionally ignored to support schema evolution.
 func QueryTxn[E any](ctx context.Context, txn Transaction, client Client, query *datastore.Query) ([]*E, *datastore.Cursor, error) {
 	if err := requiresTransaction(txn); err != nil {
 		return nil, nil, err
