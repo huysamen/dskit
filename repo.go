@@ -106,8 +106,25 @@ func (r *repo[E]) ReadMulti(ctx context.Context, keys []*datastore.Key) ([]*E, e
 		entities[i] = new(E)
 	}
 
-	if err := r.client.Client().GetMulti(ctx, keys, entities); err != nil {
+	err := r.client.Client().GetMulti(ctx, keys, entities)
+	if err == nil {
+		return entities, nil
+	}
+
+	var me datastore.MultiError
+	if !errors.As(err, &me) {
 		return nil, err
+	}
+
+	for i, e := range me {
+		if e == nil {
+			continue
+		}
+		if errors.Is(e, datastore.ErrNoSuchEntity) {
+			entities[i] = nil
+		} else {
+			return nil, err
+		}
 	}
 
 	return entities, nil
@@ -123,8 +140,25 @@ func (r *repo[E]) ReadMultiTxn(txn q.Transaction, keys []*datastore.Key) ([]*E, 
 		entities[i] = new(E)
 	}
 
-	if err := txn.Txn().GetMulti(keys, entities); err != nil {
+	err := txn.Txn().GetMulti(keys, entities)
+	if err == nil {
+		return entities, nil
+	}
+
+	var me datastore.MultiError
+	if !errors.As(err, &me) {
 		return nil, err
+	}
+
+	for i, e := range me {
+		if e == nil {
+			continue
+		}
+		if errors.Is(e, datastore.ErrNoSuchEntity) {
+			entities[i] = nil
+		} else {
+			return nil, err
+		}
 	}
 
 	return entities, nil
